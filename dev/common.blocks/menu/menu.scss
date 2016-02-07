@@ -1,0 +1,61 @@
+@import '../common/__list-nostyle/common__list-nostyle';
+
+$b: '.menu';
+
+#{$b} {
+	display: block;
+	
+	background: #e2cba4;
+	
+	&__item {
+		padding: 20px 25px;
+		
+		outline: none;
+		cursor: pointer;
+		
+		font-size: 0;
+
+		&:hover {
+			background: #e5d6bc;
+		}
+
+		&.ui-state-active {
+			background: #e5d6bc;
+		}
+	}
+
+	&__title, &__title:visited {
+		display: inline-block;
+		
+		color: #333;
+		font-size: 14px;
+		font-weight: 700;
+		line-height: 1.4;
+		text-decoration: none;
+		text-transform: uppercase;
+	}
+
+	&__submenu {
+		padding: 15px 12px;
+	}
+
+	&__list {
+		@extend .common__list-nostyle;
+	}
+
+	&__subitem {
+		margin-bottom: 11px;
+		
+		&:last-child {
+			margin-bottom: 0;
+		}
+	}
+
+	&__link {
+		color: #323232;
+		font-size: 14px;
+		font-weight: 300;
+		
+		text-decoration: none;
+	}
+}

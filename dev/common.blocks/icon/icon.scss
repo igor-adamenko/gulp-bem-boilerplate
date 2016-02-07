@@ -1,0 +1,34 @@
+@import '../../fonts/sample/sample';
+
+.icon {
+	&:before {
+		font-family: "sample";
+		font-style: normal;
+		font-weight: normal;
+		speak: none;
+
+		display: inline-block;
+		text-decoration: inherit;
+		/* если нужно, чтобы все иконки были одного размера
+			(но будут вылезать всё равно) */
+		// width: 1em;
+		text-align: center;
+
+		font-variant: normal;
+		text-transform: none;
+
+		-webkit-font-smoothing: antialiased;
+		-moz-osx-font-smoothing: grayscale;
+	}
+
+	&_sample:before { content: '\e800'; } 
+
+	/* или другой вариант; картинками */
+	display: inline-block;
+	vertical-align: middle;
+	margin-right: 0.8em;
+	
+	&_example {
+		@extend .sprite__example;
+	}
+}

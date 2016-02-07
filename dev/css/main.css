@@ -1,0 +1,22 @@
+/* support blocks */
+/* common blocks */
+/* main blocks */
+/* fonts */
+/* fixes */
+html, body {
+  height: 100%;
+  margin: 0;
+  padding: 0; }
+
+input:focus::placeholder, textarea:focus::placeholder {
+  color: transparent; }
+
+input, textarea {
+  font-family: inherit; }
+
+/* ie 9 fixes */
+img {
+  border: 0; }
+
+textarea {
+  overflow: auto; }

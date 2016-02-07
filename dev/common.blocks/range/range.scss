@@ -1,0 +1,61 @@
+$b: '.range';
+
+#{$b} {
+	&__input {
+		box-sizing: border-box;
+		width: 84px;
+		height: 38px;
+		padding: 0 5px;
+		margin-right: 20px;
+		
+		border: 1px solid #b4b4b4;
+		outline: none;
+
+		color: inherit;		
+		font-size: 14px;
+		font-weight: 300;
+		line-height: 38px;
+		text-align: center;
+		
+		&:last-child {
+			margin-right: 0;
+		}
+	}
+
+	&__slider {
+		position: relative;
+		margin: 5px 1px 30px 1px;
+		height: 1px;
+		background: #8e8e8e;
+		
+		.ui-slider-range {
+			position: absolute;
+			top: 0;
+			z-index: 1;
+
+			height: 100%;
+			
+			background: #d4c183;
+		}
+
+		.ui-state-default {
+			position: absolute;
+			top: -10px;
+			z-index: 2;
+			
+			margin-left: -4px;
+						
+			border: 10px solid #d4c183;
+			border-radius: 50%;
+			box-shadow: 0 0 1px 0px rgba(100, 100, 100, 0.5);
+			
+			touch-action: none;
+			outline: none;
+			cursor: pointer;
+			
+			&:last-child {
+				margin-left: -15px;
+			}
+		}		
+	}	
+}

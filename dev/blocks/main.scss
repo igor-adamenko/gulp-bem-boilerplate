@@ -1,0 +1,45 @@
+/* support blocks */
+@import 'mixins/mixins';
+// @import 'pattern/pattern';
+// @import 'sprite/sprite';
+
+/* common blocks */
+// @import 'row/row';
+// @import 'wrapper/wrapper';
+
+/* main blocks */
+@import 'page/page';
+
+/* fonts */
+
+
+/* fixes */
+
+html, body {
+	height: 100%;
+	margin: 0;
+    padding: 0;  
+}
+
+input, textarea {
+	// ios & os x fix
+	-webkit-appearance: none;
+	    
+	// main font to input
+	font-family: inherit;
+	    
+	&:focus {
+		&::placeholder {
+	    	color: transparent;
+		}
+	}
+}
+
+/* ie 9 fixes */
+img {
+	border: 0;
+} 
+
+textarea {
+	overflow: auto;
+}

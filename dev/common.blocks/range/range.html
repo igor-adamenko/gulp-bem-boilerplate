@@ -1,0 +1,18 @@
+<div class="range">
+	<!-- слайдер в фильтре должен иметь свой id, 
+	чтобы ниже скриптом задавать ему максимальное и минимальное значение,
+	а также начальные значения -->
+	<div class="range__slider" id="filter"></div>
+	<script>
+		$(function() {
+			$('#filter').slider('option', {
+				min: 0,
+				max: 9999,
+				values: [0, 9999]
+			});
+		});
+	</script>
+	<div class="range__inputs">
+		<input type="text" class="range__input" rel="min"><input type="text" class="range__input" rel="max">
+	</div>
+</div>
