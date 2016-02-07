@@ -17,11 +17,13 @@ const path = {
 	inputJS: ['dev/blocks/**/*.js'],
 	inputImages: ['dev/blocks/**/*.{jpg,png,gif,svg}'],
 	inputFiles: 'dev/files/**/*',
+	inputFonts: 'dev/fonts/**/*.{eot,svg,ttf,woff,woff2}',
 	output: 'public',
 	outputStyles: 'public/css',
 	outputJS: 'public/js',
 	outputImages: 'public/images',
-	outputFiles: 'public/files'
+	outputFiles: 'public/files',
+	outputFonts: 'public/fonts'
 };
 
 const isProduction = process.env.NODE_ENV == 'production';
@@ -76,15 +78,22 @@ gulp.task('files', function() {
 		.pipe(gulp.dest(path.outputFiles));
 })
 
+gulp.task('fonts', function() {
+	return gulp.src(path.inputFonts)
+		.pipe(p.rename({ dirname: '' }))
+		.pipe(gulp.dest(path.outputFonts));
+});
+
 gulp.task('watch', function() {
 	gulp.watch(path.inputHTML, gulp.series('html'));
 	gulp.watch(path.inputStyles, gulp.series('styles'));
 	gulp.watch(path.inputJS, gulp.series('js'));
 	gulp.watch(path.inputImages, gulp.series('images'));
 	gulp.watch(path.inputFiles, gulp.series('files'));
+	gulp.watch(path.inputFonts, gulp.series('fonts'));
 });
 
-gulp.task('build', gulp.parallel('html', 'styles', 'js', 'images', 'files'));
+gulp.task('build', gulp.parallel('html', 'styles', 'js', 'images', 'files', 'fonts'));
 
 gulp.task('default', gulp.series('build', 'watch'));
 
