@@ -15,7 +15,7 @@ const p = require('gulp-load-plugins')({
 
 const path = {
 	inputHTML: ['dev/blocks/**/*.html', 'dev/html/**/*'],
-	excludeHTML: ['**', '!blocks/**', '!inc/**'],
+	excludeHTML: ['**', '!blocks/**', '!_inc/**'],
 	output: 'public',
 
 	inputStyles: ['dev/blocks/**/*.scss'],
