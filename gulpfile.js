@@ -1,6 +1,7 @@
 'use strict';
 
 const gulp = require('gulp');
+const bs = require('browser-sync').create();
 const p = require('gulp-load-plugins')({
 	pattern: ['*'],
 	rename: {
@@ -27,12 +28,13 @@ const path = {
 };
 
 const isProduction = process.env.NODE_ENV == 'production';
+const isOffline = process.env.SERVER_MODE == 'offline';
 
 gulp.task('html', function() {
 	return gulp.src(path.inputHTML)
 		.pipe(p.fileInclude())
 		.pipe(p.filter(path.excludeHTML))
-		.pipe(gulp.dest(path.output));
+		.pipe(gulp.dest(path.output))
 });
 
 gulp.task('styles', function() {
@@ -70,7 +72,7 @@ gulp.task('js', function() {
 	return gulp.src(path.inputJS)
 		.pipe(p.concat('main.js'))
 		.pipe(p.ifelse(isProduction, p.uglify()))
-		.pipe(gulp.dest(path.outputJS));
+		.pipe(gulp.dest(path.outputJS))
 });
 
 gulp.task('images', function() {
@@ -83,18 +85,18 @@ gulp.task('images', function() {
 	return gulp.src(path.inputImages, { since: gulp.lastRun('images') })
 		.pipe(p.rename({ dirname: '' }))
 		.pipe(p.ifelse(isProduction, production))
-		.pipe(gulp.dest(path.outputImages));
+		.pipe(gulp.dest(path.outputImages))
 });
 
 gulp.task('files', function() {
 	return gulp.src(path.inputFiles)
-		.pipe(gulp.dest(path.outputFiles));
+		.pipe(gulp.dest(path.outputFiles))
 })
 
 gulp.task('fonts', function() {
 	return gulp.src(path.inputFonts)
 		.pipe(p.rename({ dirname: '' }))
-		.pipe(gulp.dest(path.outputFonts));
+		.pipe(gulp.dest(path.outputFonts))
 });
 
 gulp.task('watch', function() {
@@ -106,10 +108,22 @@ gulp.task('watch', function() {
 	gulp.watch(path.inputFonts, gulp.series('fonts'));
 });
 
+gulp.task('server', function() {
+	bs.init({
+		server: path.output,
+		open: false,
+		browser: 'browser',
+		reloadOnRestart: true,
+		online: !isOffline
+	});
+
+	bs.watch(path.output + '/**/*.*').on('change', bs.reload);
+})
+
 gulp.task('build', gulp.parallel('html', 'styles', 'js', 'images', 'files', 'fonts'));
 
-gulp.task('default', gulp.series('build', 'watch'));
+gulp.task('default', gulp.series('build', gulp.parallel('watch', 'server')));
 
 gulp.task('clean', function() {
-	return p.del(path.output);
+	return p.del(path.output)
 });
