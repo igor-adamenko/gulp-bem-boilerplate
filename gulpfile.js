@@ -15,9 +15,11 @@ const path = {
 	excludeHTML: ['**', '!*blocks/**', '!inc/**'],
 	inputStyles: ['dev/*blocks/**/*.scss', '!dev/common.blocks/**/*.scss'],
 	inputImages: ['dev/*blocks/**/*.{jpg,png,gif,svg}', '!dev/common.blocks/**/*.*'],
+	inputFiles: 'dev/files/**/*.*',
 	output: 'public',
 	outputStyles: 'public/css',
-	outputImages: 'public/images'
+	outputImages: 'public/images',
+	outputFiles: 'public/files'
 };
 
 const isProduction = process.env.NODE_ENV == 'production';
@@ -59,13 +61,19 @@ gulp.task('images', function() {
 		.pipe(gulp.dest(path.outputImages));
 });
 
+gulp.task('files', function() {
+	return gulp.src(path.inputFiles)
+		.pipe(gulp.dest(path.outputFiles));
+})
+
 gulp.task('watch', function() {
 	gulp.watch(path.inputHTML, gulp.series('html'));
 	gulp.watch(path.inputStyles, gulp.series('styles'));
 	gulp.watch(path.inputImages, gulp.series('images'));
+	gulp.watch(path.inputFiles, gulp.series('files'));
 });
 
-gulp.task('build', gulp.parallel('html', 'styles', 'images'));
+gulp.task('build', gulp.parallel('html', 'styles', 'images', 'files'));
 
 gulp.task('default', gulp.series('build', 'watch'));
 
