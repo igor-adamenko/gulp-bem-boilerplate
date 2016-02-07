@@ -39,7 +39,7 @@ gulp.task('styles', function() {
 		})
 		.pipe(p.cssnano());
 
-	return gulp.src(path.inputStyles, { since: gulp.lastRun('styles') })
+	return gulp.src(path.inputStyles)
 		.pipe(p.sass())
 		.pipe(p.postcss([p.autoprefixer({ browsers: '> 0.3%, not ie < 10' })]))
 		.pipe(p.urlFix({
