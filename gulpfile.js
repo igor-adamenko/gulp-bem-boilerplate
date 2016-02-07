@@ -31,8 +31,19 @@ const path = {
 const isProduction = process.env.NODE_ENV == 'production';
 const isOffline = process.env.SERVER_MODE == 'offline';
 
+function errorHandler(title) {
+	return p.plumber({ errorHandler: p.notify.onError(function(err) {
+		return {
+			title: title,
+			message: err.message
+		};
+	})});
+}
+
 gulp.task('html', function() {
 	return gulp.src(path.inputHTML)
+		.pipe(errorHandler('HTML'))
+
 		.pipe(p.fileInclude())
 		.pipe(p.cached('html'))
 		.pipe(p.filter(path.excludeHTML))
@@ -49,6 +60,8 @@ gulp.task('styles', function() {
 	const notFontsFilter = p.filter(['**', '!font/**/*.css'], { restore: true });
 
 	return gulp.src(path.inputStyles)
+		.pipe(errorHandler('Styles'))
+
 		.pipe(p.sass())
 		
 		.pipe(p.cached('styles'))
@@ -77,6 +90,8 @@ gulp.task('styles', function() {
 
 gulp.task('js', function() {
 	return gulp.src(path.inputJS)
+		.pipe(errorHandler('JS'))
+		
 		.pipe(p.concat('main.js'))
 		.pipe(p.ifelse(isProduction, p.uglify()))
 		.pipe(gulp.dest(path.outputJS))
@@ -90,6 +105,8 @@ gulp.task('images', function() {
 	});
 
 	return gulp.src(path.inputImages, { since: gulp.lastRun('images') })
+		.pipe(errorHandler('Images'))
+
 		.pipe(p.rename({ dirname: '' }))
 		.pipe(p.ifelse(isProduction, production))
 		.pipe(gulp.dest(path.outputImages))
@@ -97,11 +114,15 @@ gulp.task('images', function() {
 
 gulp.task('files', function() {
 	return gulp.src(path.inputFiles, { since: gulp.lastRun('files') })
+		.pipe(errorHandler('Files'))
+		
 		.pipe(gulp.dest(path.outputFiles))
 })
 
 gulp.task('fonts', function() {
 	return gulp.src(path.inputFonts, { since: gulp.lastRun('fonts') })
+		.pipe(errorHandler('Fonts'))
+
 		.pipe(p.rename({ dirname: '' }))
 		.pipe(gulp.dest(path.outputFonts))
 });

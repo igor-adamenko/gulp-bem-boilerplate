@@ -15,6 +15,8 @@ npm link \
 	gulp-imagemin \
 	gulp-load-plugins \
 	gulp-minify-css \
+	gulp-notify \
+	gulp-plumber \
 	gulp-postcss \
 	gulp-remember \
 	gulp-rename \
