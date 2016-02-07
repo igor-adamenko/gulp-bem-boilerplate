@@ -53,7 +53,7 @@ gulp.task('images', function() {
 		interlaced: true
 	});
 
-	return gulp.src(path.inputImages)
+	return gulp.src(path.inputImages, { since: gulp.lastRun('images') })
 		.pipe(p.rename({ dirname: '' }))
 		.pipe(p.ifelse(isProduction, production))
 		.pipe(gulp.dest(path.outputImages));
