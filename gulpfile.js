@@ -14,10 +14,12 @@ const path = {
 	inputHTML: ['dev/*blocks/**/*.html', '!dev/common.blocks/**/*.html', 'dev/html/**/*'],
 	excludeHTML: ['**', '!*blocks/**', '!inc/**'],
 	inputStyles: ['dev/*blocks/**/*.scss', '!dev/common.blocks/**/*.scss'],
+	inputJS: ['dev/*blocks/**/*.js', '!dev/common.blocks/**/*.js'],
 	inputImages: ['dev/*blocks/**/*.{jpg,png,gif,svg}', '!dev/common.blocks/**/*'],
 	inputFiles: 'dev/files/**/*',
 	output: 'public',
 	outputStyles: 'public/css',
+	outputJS: 'public/js',
 	outputImages: 'public/images',
 	outputFiles: 'public/files'
 };
@@ -48,6 +50,14 @@ gulp.task('styles', function() {
 		.pipe(gulp.dest(path.outputStyles))
 });	
 
+
+gulp.task('js', function() {
+	return gulp.src(path.inputJS)
+		.pipe(p.concat('main.js'))
+		.pipe(p.ifelse(isProduction, p.uglify()))
+		.pipe(gulp.dest(path.outputJS));
+});
+
 gulp.task('images', function() {
 	const production = p.imagemin({
 		progressive: true,
@@ -69,11 +79,12 @@ gulp.task('files', function() {
 gulp.task('watch', function() {
 	gulp.watch(path.inputHTML, gulp.series('html'));
 	gulp.watch(path.inputStyles, gulp.series('styles'));
+	gulp.watch(path.inputJS, gulp.series('js'));
 	gulp.watch(path.inputImages, gulp.series('images'));
 	gulp.watch(path.inputFiles, gulp.series('files'));
 });
 
-gulp.task('build', gulp.parallel('html', 'styles', 'images', 'files'));
+gulp.task('build', gulp.parallel('html', 'styles', 'js', 'images', 'files'));
 
 gulp.task('default', gulp.series('build', 'watch'));
 
