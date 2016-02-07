@@ -16,6 +16,7 @@ npm link \
 	gulp-load-plugins \
 	gulp-minify-css \
 	gulp-postcss \
+	gulp-remember \
 	gulp-rename \
 	gulp-sass \
 	gulp-uglify \

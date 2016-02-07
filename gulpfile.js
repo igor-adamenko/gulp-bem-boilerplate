@@ -2,6 +2,7 @@
 
 const gulp = require('gulp');
 const bs = require('browser-sync').create();
+const pathResolver = require('path');
 const p = require('gulp-load-plugins')({
 	pattern: ['*'],
 	rename: {
@@ -33,6 +34,7 @@ const isOffline = process.env.SERVER_MODE == 'offline';
 gulp.task('html', function() {
 	return gulp.src(path.inputHTML)
 		.pipe(p.fileInclude())
+		.pipe(p.cached('html'))
 		.pipe(p.filter(path.excludeHTML))
 		.pipe(gulp.dest(path.output))
 });
@@ -48,8 +50,11 @@ gulp.task('styles', function() {
 
 	return gulp.src(path.inputStyles)
 		.pipe(p.sass())
-		.pipe(p.postcss([p.autoprefixer({ browsers: '> 0.3%, not ie < 10' })]))
 		
+		.pipe(p.cached('styles'))
+		
+		.pipe(p.postcss([p.autoprefixer({ browsers: '> 0.3%, not ie < 10' })]))
+
 		.pipe(fontsFilter)
 		.pipe(p.urlFix({
 			prependRelative: '../fonts/'
@@ -62,6 +67,8 @@ gulp.task('styles', function() {
 		}))
 		.pipe(notFontsFilter.restore)
 		
+		.pipe(p.remember('styles'))
+
 		.pipe(p.concat('main.css'))
 		.pipe(p.ifelse(isProduction, production))
 		.pipe(gulp.dest(path.outputStyles))
@@ -100,8 +107,14 @@ gulp.task('fonts', function() {
 });
 
 gulp.task('watch', function() {
-	gulp.watch(path.inputHTML, gulp.series('html'));
-	gulp.watch(path.inputStyles, gulp.series('styles'));
+	gulp.watch(path.inputHTML, gulp.series('html')).on('unlink', function(filepath) {
+		delete p.cached.caches.html[pathResolver.resolve(filepath)];
+	});
+	gulp.watch(path.inputStyles, gulp.series('styles')).on('unlink', function(filepath) {
+		const file = pathResolver.resolve(filepath).slice(0, -4) + 'css';
+		p.remember.forget('styles', file);
+		delete p.cached.caches.styles[file];
+	});
 	gulp.watch(path.inputJS, gulp.series('js'));
 	gulp.watch(path.inputImages, gulp.series('images'));
 	gulp.watch(path.inputFiles, gulp.series('files'));
