@@ -11,11 +11,11 @@ const p = require('gulp-load-plugins')({
 });
 
 const path = {
-	inputHTML: ['dev/*blocks/**/*.html', 'dev/html/**/*.*'],
+	inputHTML: ['dev/*blocks/**/*.html', '!dev/common.blocks/**/*.html', 'dev/html/**/*'],
 	excludeHTML: ['**', '!*blocks/**', '!inc/**'],
 	inputStyles: ['dev/*blocks/**/*.scss', '!dev/common.blocks/**/*.scss'],
-	inputImages: ['dev/*blocks/**/*.{jpg,png,gif,svg}', '!dev/common.blocks/**/*.*'],
-	inputFiles: 'dev/files/**/*.*',
+	inputImages: ['dev/*blocks/**/*.{jpg,png,gif,svg}', '!dev/common.blocks/**/*'],
+	inputFiles: 'dev/files/**/*',
 	output: 'public',
 	outputStyles: 'public/css',
 	outputImages: 'public/images',
