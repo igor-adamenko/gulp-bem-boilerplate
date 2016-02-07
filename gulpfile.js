@@ -41,6 +41,7 @@ gulp.task('styles', function() {
 		.pipe(p.urlFix({
 			prependRelative: '../images/'
 		}))
+		.pipe(p.concat('main.css'))
 		.pipe(p.ifelse(isProduction, production))
 		.pipe(gulp.dest(path.outputStyles))
 });	
