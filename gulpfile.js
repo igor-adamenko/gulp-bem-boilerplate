@@ -4,7 +4,9 @@ const gulp = require('gulp');
 const p = require('gulp-load-plugins')({
 	pattern: ['*'],
 	rename: {
-		'gulp-if': 'ifelse'
+		'gulp-css-url-adjuster': 'urlFix',
+		'gulp-if': 'ifelse',
+		'imagemin-pngquant': 'pngquant'
 	}
 });
 
@@ -12,8 +14,10 @@ const path = {
 	inputHTML: ['dev/*blocks/**/*.html', 'dev/html/**/*.*'],
 	excludeHTML: ['**', '!*blocks/**', '!inc/**'],
 	inputStyles: ['dev/*blocks/**/*.scss', '!dev/common.blocks/**/*.scss'],
+	inputImages: ['dev/*blocks/**/*.{jpg,png,gif,svg}', '!dev/common.blocks/**/*.*'],
 	output: 'public',
-	outputStyles: 'public/css'
+	outputStyles: 'public/css',
+	outputImages: 'public/images'
 };
 
 const isProduction = process.env.NODE_ENV == 'production';
@@ -30,23 +34,37 @@ gulp.task('styles', function() {
 			beautify: false
 		})
 		.pipe(p.cssnano());
-		
+
 	return gulp.src(path.inputStyles, { since: gulp.lastRun('styles') })
 		.pipe(p.sass())
 		.pipe(p.postcss([p.autoprefixer({ browsers: '> 0.3%, not ie < 10' })]))
-		.pipe(p.cssUrlAdjuster({
+		.pipe(p.urlFix({
 			prependRelative: '../images/'
 		}))
 		.pipe(p.ifelse(isProduction, production))
 		.pipe(gulp.dest(path.outputStyles))
 });	
 
+gulp.task('images', function() {
+	const production = p.imagemin({
+		progressive: true,
+		use: [ p.pngquant() ],
+		interlaced: true
+	});
+
+	return gulp.src(path.inputImages)
+		.pipe(p.rename({ dirname: '' }))
+		.pipe(p.ifelse(isProduction, production))
+		.pipe(gulp.dest(path.outputImages));
+});
+
 gulp.task('watch', function() {
 	gulp.watch(path.inputHTML, gulp.series('html'));
 	gulp.watch(path.inputStyles, gulp.series('styles'));
+	gulp.watch(path.inputImages, gulp.series('images'));
 });
 
-gulp.task('build', gulp.parallel('html', 'styles'));
+gulp.task('build', gulp.parallel('html', 'styles', 'images'));
 
 gulp.task('default', gulp.series('build', 'watch'));
 
