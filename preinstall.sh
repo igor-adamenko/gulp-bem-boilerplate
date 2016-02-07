@@ -1,1 +1,1 @@
-npm link autoprefixer-core browser-sync del gulp gulp-cached gulp-combine-mq gulp-concat gulp-css-url-adjuster gulp-file-include gulp-filter gulp-if gulp-imagemin gulp-minify-css gulp-postcss gulp-rename gulp-sass gulp-uglify gulp-util imagemin-pngquant node-sass-import-once
+npm link autoprefixer browser-sync del gulp gulp-cached gulp-combine-mq gulp-concat gulp-css-url-adjuster gulp-cssnano gulp-debug gulp-file-include gulp-filter gulp-if gulp-imagemin gulp-minify-css gulp-postcss gulp-rename gulp-sass gulp-uglify gulp-util imagemin-pngquant
