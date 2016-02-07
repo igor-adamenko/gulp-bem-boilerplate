@@ -12,6 +12,7 @@
     "gulp-combine-mq": "^0.4.0",
     "gulp-concat": "^2.6.0",
     "gulp-css-url-adjuster": "^0.2.3",
+    "gulp-debug": "^2.1.2",
     "gulp-file-include": "^0.13.7",
     "gulp-filter": "^3.0.1",
     "gulp-if": "^1.2.5",
