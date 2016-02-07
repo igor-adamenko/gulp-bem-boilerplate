@@ -1,0 +1,1429 @@
+{
+	"auto_complete":
+	{
+		"selected_items":
+		[
+			[
+				"trim",
+				"trimmed"
+			],
+			[
+				"arraymer",
+				"array_merge"
+			],
+			[
+				"prod",
+				"productErrorCounter"
+			],
+			[
+				"import",
+				"importFrom"
+			],
+			[
+				"pr",
+				"productErrorCounter"
+			],
+			[
+				"obcle",
+				"ob_end_clean"
+			],
+			[
+				"inde",
+				"indexOf"
+			],
+			[
+				"text",
+				"textBoxes"
+			],
+			[
+				"testUR",
+				"testURLs"
+			],
+			[
+				"sc",
+				"scrollTop	.scrollTop()"
+			],
+			[
+				"for",
+				"for	for (…) {…}"
+			],
+			[
+				"dias",
+				"disableButton"
+			],
+			[
+				"disa",
+				"disableButton"
+			],
+			[
+				"hide",
+				"hideNewTestField"
+			],
+			[
+				"active",
+				"activeSorting"
+			],
+			[
+				"act",
+				"activeSorting"
+			],
+			[
+				"curr",
+				"currentPage"
+			],
+			[
+				"cu",
+				"currentPage"
+			],
+			[
+				"sort",
+				"sorting"
+			],
+			[
+				"disq",
+				"disqusScript"
+			],
+			[
+				"visib",
+				"visibleNews"
+			],
+			[
+				"visi",
+				"visibleNews"
+			],
+			[
+				"pass",
+				"password"
+			],
+			[
+				"visibl",
+				"visibleLink"
+			],
+			[
+				"toggle",
+				"toggleArticleText"
+			],
+			[
+				"visible",
+				"visibleNews"
+			],
+			[
+				"one",
+				"onenews"
+			],
+			[
+				"error",
+				"errorThrown"
+			],
+			[
+				"res",
+				"response"
+			],
+			[
+				"sub",
+				"submit	.submit()"
+			],
+			[
+				"cl",
+				"colspan	Attr"
+			],
+			[
+				"toGe",
+				"togeekArticle"
+			],
+			[
+				"slide",
+				"slideUp	.slideUp()"
+			],
+			[
+				"append",
+				"appendTo	.appendTo()"
+			],
+			[
+				"comm",
+				"common/"
+			],
+			[
+				"all",
+				"allNews"
+			],
+			[
+				"cur",
+				"curItem"
+			],
+			[
+				"jso",
+				"JSON2DOM"
+			],
+			[
+				"add",
+				"addClass	.addClass()"
+			],
+			[
+				"ex",
+				"extractDomain"
+			],
+			[
+				"prepen",
+				"prependTo	.prependTo()"
+			],
+			[
+				"appn",
+				"appendTo	.appendTo()"
+			],
+			[
+				"ar",
+				"arParams"
+			],
+			[
+				"strlow",
+				"mb_strtolower"
+			],
+			[
+				"scroll",
+				"scrollHeight"
+			],
+			[
+				"common",
+				"common__middler-parent	 help.scss"
+			],
+			[
+				"c",
+				"class	Attr"
+			],
+			[
+				"che",
+				"checkout__item.png	w:100 h:100"
+			],
+			[
+				"modal",
+				"modal-part__content	 main.css"
+			],
+			[
+				"read",
+				"ready	document.ready - $(function(){})"
+			],
+			[
+				"coo",
+				"cooking-menu.html"
+			],
+			[
+				"righ",
+				"rightMarginTop"
+			],
+			[
+				"afte",
+				"afterClick"
+			],
+			[
+				"sha",
+				"shareOffset"
+			],
+			[
+				"image",
+				"imageOffset"
+			],
+			[
+				"rea",
+				"ready	document.ready - $(function(){})"
+			],
+			[
+				"proim",
+				"product-card__image.png	w:550 h:550"
+			],
+			[
+				"pro",
+				"product-card__tag.png	w:20 h:20"
+			],
+			[
+				"show",
+				"showModalPart"
+			],
+			[
+				"moda",
+				"modalPart"
+			],
+			[
+				"has",
+				"hasClass	.hasClass()"
+			],
+			[
+				"ready",
+				"ready	document.ready - $(function(){})"
+			],
+			[
+				"cotr",
+				"controlsTop"
+			],
+			[
+				"appen",
+				"appendTo	.appendTo()"
+			],
+			[
+				"nav",
+				"navRight"
+			],
+			[
+				"appe",
+				"appendTo	.appendTo()"
+			],
+			[
+				"off",
+				"offset	.offset()"
+			],
+			[
+				"carousel",
+				"carousels"
+			],
+			[
+				"item",
+				"itemsLeft"
+			],
+			[
+				"wid",
+				"widthMenuLeft"
+			],
+			[
+				"attr",
+				"attribute"
+			],
+			[
+				"Sub",
+				"Sublime Text 3/"
+			],
+			[
+				"i",
+				"i-block-props_assorted__item.png	w:223 h:262"
+			],
+			[
+				"buttno",
+				"button_white	 main.css"
+			],
+			[
+				"icon_doc",
+				"icon_doc-text	 main.css"
+			],
+			[
+				"i-block-problems__",
+				"i-block-problems__sep.png	w:353 h:59"
+			],
+			[
+				"block",
+				"block-props	 block-props.scss"
+			],
+			[
+				"getM",
+				"getMinutes"
+			],
+			[
+				"count",
+				"countdowns"
+			],
+			[
+				"target",
+				"targetOffset"
+			],
+			[
+				"rad",
+				"ready	$(document).ready"
+			],
+			[
+				"strip",
+				"strip_tags"
+			],
+			[
+				"js_",
+				"js_f"
+			],
+			[
+				"not",
+				"notjsfolder"
+			],
+			[
+				"sil",
+				"slider__item-2.jpg	w:520 h:520"
+			],
+			[
+				"fin",
+				"findAvg"
+			],
+			[
+				"ele",
+				"elements"
+			],
+			[
+				"mul",
+				"mult2"
+			],
+			[
+				"prin",
+				"printing"
+			],
+			[
+				"PUSH",
+				"PUSHAD"
+			],
+			[
+				"els",
+				"elements"
+			],
+			[
+				"b",
+				"bif	main.include для файла"
+			],
+			[
+				"button",
+				"button_font_no-underline	 styles.css"
+			],
+			[
+				"pre",
+				"preventDefault"
+			],
+			[
+				"closeM",
+				"closeModalLinks"
+			],
+			[
+				"on",
+				"onclick	Attr"
+			],
+			[
+				"s",
+				"style	Attr"
+			],
+			[
+				"fst2",
+				"f-static__block_left-top-2.png	w:485 h:356"
+			],
+			[
+				"button__io",
+				"button__icon_right	 styles.css"
+			],
+			[
+				"link",
+				"link_unborder	 styles.css"
+			],
+			[
+				"remove",
+				"removeClass	.removeClass()"
+			],
+			[
+				"per",
+				"personalarea_preferences.html"
+			],
+			[
+				"order",
+				"orders"
+			],
+			[
+				"ca",
+				"cart_yes.html"
+			],
+			[
+				"buttonno",
+				"button_font_no-underline	 styles.css"
+			],
+			[
+				"buttonsm",
+				"button_font_semibold	 styles.css"
+			],
+			[
+				"button__",
+				"button__icon_left	 styles.css"
+			],
+			[
+				"button__ic",
+				"button__icon	 styles.css"
+			],
+			[
+				"button_f",
+				"button_font_italic	 styles.css"
+			],
+			[
+				"button_",
+				"button_no-icon	 styles.css"
+			],
+			[
+				"button_font",
+				"button_font_semibold	 styles.css"
+			],
+			[
+				"bros",
+				"browserSync"
+			],
+			[
+				"com",
+				"compiled"
+			],
+			[
+				"bloc",
+				"blocks_compiled/"
+			],
+			[
+				"compa",
+				"compassOpt"
+			],
+			[
+				"ta",
+				"targets"
+			],
+			[
+				"stre",
+				"stream"
+			],
+			[
+				"strea",
+				"streamqueue"
+			],
+			[
+				"ht",
+				"html2bl"
+			],
+			[
+				"brows",
+				"browserSync"
+			],
+			[
+				"xml",
+				"xmlspath"
+			],
+			[
+				"num",
+				"numpage"
+			],
+			[
+				"before",
+				"beforeSend"
+			],
+			[
+				"arOf",
+				"arOfferInOb"
+			],
+			[
+				"le",
+				"length"
+			],
+			[
+				"right",
+				"right-border"
+			],
+			[
+				"left",
+				"left-border"
+			],
+			[
+				"inpu",
+				"inputs"
+			]
+		]
+	},
+	"buffers":
+	[
+	],
+	"build_system": "",
+	"build_system_choices":
+	[
+		[
+			[
+				[
+					"Packages/User/GitBash.sublime-build",
+					""
+				],
+				[
+					"Packages/User/GitBash.sublime-build",
+					"Run"
+				]
+			],
+			[
+				"Packages/User/GitBash.sublime-build",
+				"Run"
+			]
+		]
+	],
+	"build_varint": "",
+	"command_palette":
+	{
+		"height": 392.0,
+		"last_filter": "",
+		"selected_items":
+		[
+			[
+				"inser",
+				"Gist: Insert Gist"
+			],
+			[
+				"php",
+				"Set Syntax: PHP"
+			],
+			[
+				"html",
+				"Set Syntax: HTML"
+			],
+			[
+				"enable",
+				"Package Control: Enable Package"
+			],
+			[
+				"linter",
+				"SublimeLinter: Choose Lint Mode"
+			],
+			[
+				"subliemlin",
+				"SublimeLinter: Clear Caches"
+			],
+			[
+				"close",
+				"Project: Close"
+			],
+			[
+				"toggle",
+				"Word Wrap: Toggle"
+			],
+			[
+				"togg",
+				"Word Wrap: Toggle"
+			],
+			[
+				"book",
+				"Bookmarks: Select All"
+			],
+			[
+				"alig",
+				"Preferences: Alignment Key Bindings – Default"
+			],
+			[
+				"instal",
+				"Package Control: Install Package"
+			],
+			[
+				"remove",
+				"Package Control: Remove Package"
+			],
+			[
+				"mark",
+				"Set Syntax: Markdown Extended"
+			],
+			[
+				"insta",
+				"Package Control: Install Package"
+			],
+			[
+				"docker",
+				"Set Syntax: Dockerfile"
+			],
+			[
+				"delete",
+				"File: Delete"
+			],
+			[
+				"dis",
+				"Package Control: Disable Package"
+			],
+			[
+				"enab",
+				"Package Control: Enable Package"
+			],
+			[
+				"ref",
+				"Project: Refresh Folders"
+			],
+			[
+				"creagi",
+				"Gist: Create Private Gist"
+			],
+			[
+				"rena",
+				"File: Rename"
+			],
+			[
+				"scss",
+				"Set Syntax: SCSS"
+			],
+			[
+				"exa",
+				"Emmet: Expand Abbreviation"
+			],
+			[
+				"ex",
+				"Emmet: Expand Abbreviation"
+			],
+			[
+				"fold",
+				"BracketHighlighter: Fold Bracket Content"
+			],
+			[
+				"aut",
+				"Autoprefix CSS"
+			],
+			[
+				"auto",
+				"Autoprefix CSS"
+			],
+			[
+				"ins",
+				"Gist: Insert Gist"
+			],
+			[
+				"scsss",
+				"Set Syntax: SCSS"
+			],
+			[
+				"masm",
+				"Set Syntax: Assembly x86 (MASM compatible)"
+			],
+			[
+				"inse",
+				"Gist: Insert Gist"
+			],
+			[
+				"jaa",
+				"Set Syntax: JavaScript"
+			],
+			[
+				"slim",
+				"Set Syntax: Ruby Slim"
+			],
+			[
+				"set html",
+				"Set Syntax: HTML"
+			],
+			[
+				"hask",
+				"Set Syntax: Haskell"
+			],
+			[
+				"java",
+				"Set Syntax: JavaScript"
+			],
+			[
+				"jquer",
+				"Set Syntax: jQuery (JavaScript)"
+			],
+			[
+				"c#",
+				"Set Syntax: C#"
+			],
+			[
+				"Snippet: ",
+				"Snippet: main.include для файла"
+			],
+			[
+				"autof",
+				"Tag: Auto-Format Tags on Document"
+			],
+			[
+				"casetit",
+				"Convert Case: Title Case"
+			],
+			[
+				"minif",
+				"Minify::Minify File"
+			],
+			[
+				"mini",
+				"Minify::Minify File"
+			],
+			[
+				"hayak",
+				"Hayaku: Expand abbreviation"
+			],
+			[
+				"emmet ex",
+				"Emmet: Expand Abbreviation"
+			],
+			[
+				"emmet",
+				"Emmet: Reload Extensions"
+			],
+			[
+				"cach",
+				"CSS Completions: Delete Cache"
+			],
+			[
+				"pure ca",
+				"CSS Completions: Prune Cache"
+			],
+			[
+				"package",
+				"Package Control: Disable Package"
+			],
+			[
+				"autofo",
+				"Tag: Auto-Format Tags on Document"
+			],
+			[
+				"lis",
+				"Package Control: List Packages"
+			],
+			[
+				"list",
+				"Package Control: List Packages"
+			],
+			[
+				"afortm",
+				"Tag: Auto-Format Tags on Document"
+			],
+			[
+				"tagform",
+				"Tag: Auto-Format Tags on Document"
+			],
+			[
+				"sscss",
+				"Set Syntax: SCSS"
+			],
+			[
+				"isnta",
+				"Package Control: Install Package"
+			],
+			[
+				"css",
+				"Set Syntax: CSS"
+			],
+			[
+				"intstal",
+				"Preferences: SublimeLinter Settings – Default"
+			],
+			[
+				"jso",
+				"Set Syntax: JSON"
+			],
+			[
+				"js",
+				"Set Syntax: JavaScript"
+			],
+			[
+				"inst",
+				"Package Control: Install Package"
+			],
+			[
+				"choos",
+				"SublimeLinter: Choose Gutter Theme"
+			],
+			[
+				"sublinter",
+				"SublimeLinter: Next Error"
+			],
+			[
+				"json",
+				"Set Syntax: JSON"
+			],
+			[
+				"subl",
+				"SublimeZilla: Import FileZilla Server"
+			],
+			[
+				"brea sele",
+				"BracketHighlighter: Select Bracket Content"
+			],
+			[
+				"removepa",
+				"Package Control: Remove Package"
+			],
+			[
+				"sass",
+				"Set Syntax: Sass"
+			],
+			[
+				"in",
+				"Package Control: Install Package"
+			]
+		],
+		"width": 416.0
+	},
+	"console":
+	{
+		"height": 126.0,
+		"history":
+		[
+			"sublime.log_input(False)",
+			"sublime.log_input(false)",
+			"sublime.log_input(True)",
+			"f",
+			"sublime",
+			"reload",
+			"import urllib.request,os,hashlib; h = 'eb2297e1a458f27d836c04bb0cbaf282' + 'd0e7a3098092775ccb37ca9d6b2e4b7d'; pf = 'Package Control.sublime-package'; ipp = sublime.installed_packages_path(); urllib.request.install_opener( urllib.request.build_opener( urllib.request.ProxyHandler()) ); by = urllib.request.urlopen( 'http://packagecontrol.io/' + pf.replace(' ', '%20')).read(); dh = hashlib.sha256(by).hexdigest(); print('Error validating download (got %s instead of %s), please try manual install' % (dh, h)) if dh != h else open(os.path.join( ipp, pf), 'wb' ).write(by)"
+		]
+	},
+	"distraction_free":
+	{
+		"menu_visible": true,
+		"show_minimap": false,
+		"show_open_files": false,
+		"show_tabs": false,
+		"side_bar_visible": false,
+		"status_bar_visible": false
+	},
+	"expanded_folders":
+	[
+		"/D/Projects/gulp-bem-boilerplate"
+	],
+	"file_history":
+	[
+		"/C/Users/Игорь/AppData/Local/Temp/fz3temp-1/index2.php",
+		"/C/Users/Игорь/AppData/Local/Temp/fz3temp-1/index.php",
+		"/C/Users/Игорь/AppData/Local/Temp/fz3temp-2/inspiritcompany.php",
+		"/C/Users/Игорь/AppData/Local/Temp/fz3temp-2/data.csv",
+		"/C/Users/Игорь/AppData/Local/Temp/fz3temp-1/inspiritcompany.php",
+		"/D/ITS/projects/стройконтинент46.рф — new/psd/fonts/segoe ui sb/font.css",
+		"/C/Users/Игорь/AppData/Local/Temp/fz3temp-2/sitemap_index.xml",
+		"/C/Users/Игорь/Downloads/okna/okna/komentari.txt",
+		"/C/Users/Игорь/AppData/Local/Temp/fz3temp-1/data.csv",
+		"/C/Users/Игорь/AppData/Local/Temp/Rar$DIa0.261/index.php",
+		"/C/Users/Игорь/AppData/Local/Temp/fz3temp-1/index 2.php",
+		"/C/Users/Игорь/AppData/Local/Temp/fz3temp-1/quantity.php",
+		"/D/Projects/mongod/hw4-3/blog.py",
+		"/D/Projects/mongod/hw4-3/blogPostDAO.py",
+		"/D/Projects/mongod/hw4-3/validate.py",
+		"/C/Users/Игорь/AppData/Local/Temp/fz3temp-1/init.php",
+		"/C/Users/Игорь/AppData/Local/Temp/fz3temp-1/result_modifier 2.php",
+		"/C/Users/Игорь/AppData/Local/Temp/fz3temp-1/header 2.php",
+		"/C/Users/Игорь/AppData/Local/Temp/fz3temp-1/header 3.php",
+		"/C/Users/Игорь/AppData/Local/Temp/fz3temp-1/template 6.php",
+		"/C/Users/Игорь/AppData/Local/Temp/fz3temp-1/component 4.php",
+		"/C/Users/Игорь/AppData/Local/Temp/fz3temp-1/result_modifier 3.php",
+		"/C/Users/Игорь/AppData/Local/Temp/fz3temp-1/result_modifier 4.php",
+		"/C/Users/Игорь/AppData/Local/Temp/fz3temp-1/template 9.php",
+		"/C/Users/Игорь/AppData/Local/Temp/fz3temp-1/template 8.php",
+		"/C/Users/Игорь/AppData/Local/Temp/fz3temp-1/section 2.php",
+		"/C/Users/Игорь/AppData/Local/Temp/fz3temp-1/dbconn.php",
+		"/C/Users/Игорь/AppData/Local/Temp/fz3temp-1/index 3.php",
+		"/C/Users/Игорь/AppData/Local/Temp/fz3temp-1/after_connect.php",
+		"/C/Users/Игорь/AppData/Local/Temp/fz3temp-1/after_connect_d7.php",
+		"/C/Users/Игорь/AppData/Local/Temp/fz3temp-1/admin_informer.php",
+		"/C/Users/Игорь/AppData/Local/Temp/fz3temp-1/.htaccess",
+		"/C/Users/Игорь/AppData/Local/Temp/fz3temp-1/convert_utf8.php",
+		"/C/Users/Игорь/AppData/Local/Temp/fz3temp-1/.section 2.php",
+		"/C/Users/Игорь/Desktop/importer/.section.php",
+		"/C/Users/Игорь/AppData/Local/Temp/fz3temp-1/.settings.php",
+		"/C/Users/Игорь/AppData/Local/Temp/fz3temp-1/.htaccess.restore",
+		"/C/Users/Игорь/Downloads/convert_utf8.php",
+		"/C/Users/Игорь/AppData/Local/Temp/fz3temp-1/component 2.php",
+		"/C/Users/Игорь/AppData/Local/Temp/fz3temp-1/template 2.php",
+		"/C/Users/Игорь/AppData/Local/Temp/fz3temp-1/template 7.php",
+		"/C/Users/Игорь/AppData/Local/Temp/fz3temp-1/header.php",
+		"/C/Users/Игорь/AppData/Local/Temp/fz3temp-1/template 4.php",
+		"/C/Users/Игорь/AppData/Local/Temp/fz3temp-1/template 5.php",
+		"/C/Users/Игорь/AppData/Local/Temp/fz3temp-1/footer 2.php",
+		"/C/Users/Игорь/AppData/Local/Temp/fz3temp-1/header 4.php",
+		"/C/Users/Игорь/AppData/Local/Temp/fz3temp-1/component 3.php",
+		"/C/Users/Игорь/AppData/Local/Temp/fz3temp-1/template 3.php",
+		"/C/Users/Игорь/AppData/Local/Temp/fz3temp-1/metrics.php",
+		"/C/Users/Игорь/AppData/Local/Temp/fz3temp-1/footer.php",
+		"/C/Users/Игорь/AppData/Local/Temp/fz3temp-1/init 2.php",
+		"/C/Users/Игорь/AppData/Local/Temp/fz3temp-1/tools.php",
+		"/C/Users/Игорь/AppData/Local/Temp/fz3temp-1/morphology.php",
+		"/C/Users/Игорь/AppData/Local/Temp/fz3temp-1/cron_events.php",
+		"/C/Users/Игорь/AppData/Local/Temp/fz3temp-1/p1x 2.php",
+		"/C/Users/Игорь/AppData/Local/Temp/fz3temp-1/.section.php",
+		"/C/Users/Игорь/AppData/Local/Temp/fz3temp-1/section.php",
+		"/C/Users/Игорь/AppData/Local/Temp/fz3temp-1/component_epilog 2.php",
+		"/C/Users/Игорь/Downloads/data.csv",
+		"/C/Users/Игорь/AppData/Local/Temp/fz3temp-1/inspiritcompany-sections.map.php",
+		"/C/Users/Игорь/Desktop/test.php",
+		"/C/Users/Игорь/AppData/Roaming/Sublime Text 3/Packages/User/SublimeLinter.sublime-settings",
+		"/C/Users/Игорь/AppData/Roaming/Sublime Text 3/Packages/SublimeLinter/SublimeLinter.sublime-settings",
+		"/D/Projects/ureadability-ui/dev/blocks/page/page.scss",
+		"/D/Projects/ureadability-ui/dev/js/settings.js",
+		"/D/Projects/ureadability-ui/Dockerfile",
+		"/D/Projects/ureadability-ui/dev/blocks/preview/preview.scss",
+		"/D/Projects/ureadability-ui/dev/blocks/rule/rule.scss",
+		"/D/Projects/ureadability-ui/dev/blocks/form/form.scss",
+		"/D/Projects/ureadability-ui/dev/blocks/header/header.html",
+		"/D/Projects/ureadability-ui/dev/blocks/preview/preview.html",
+		"/D/Projects/ureadability-ui/dev/blocks/rule/rule.html",
+		"/D/Projects/ureadability-ui/dockerinit.sh",
+		"/D/Projects/ureadability-ui/dev/includes/head.html",
+		"/D/Projects/ureadability-ui/dev/includes/head_admin.html",
+		"/D/Projects/ureadability-ui/dev/blocks/preview/preview.js",
+		"/D/Projects/ureadability-ui/dev/blocks/main.scss",
+		"/D/Projects/ureadability-ui/dev/blocks/rules/rules.scss",
+		"/D/Projects/ureadability-ui/dev/blocks/rule/rule.js",
+		"/C/Users/Игорь/AppData/Roaming/Sublime Text 3/Packages/User/Default (Windows).sublime-keymap",
+		"/C/Users/Игорь/Downloads/rt_podcast479.cue",
+		"/D/Projects/ureadability-ui/API.md",
+		"/D/Projects/ureadability-ui/dev/blocks/header/header.scss",
+		"/C/Users/Игорь/AppData/Roaming/Sublime Text 3/Packages/User/Base File.sublime-settings",
+		"/C/Users/Игорь/AppData/Roaming/Sublime Text 3/Packages/Alignment/Base File.sublime-settings",
+		"/C/Users/Игорь/AppData/Roaming/Sublime Text 3/Packages/Alignment/Default (Windows).sublime-keymap",
+		"/D/Projects/ureadability-ui/dev/html/edit/index.html",
+		"/D/Projects/ureadability-ui/dev/html/add/index.html",
+		"/D/Projects/ureadability-ui/.gitignore",
+		"/D/Projects/ureadability-ui/api.jpg",
+		"/C/Users/Игорь/AppData/Roaming/Skype/My Skype Received Files/README.md",
+		"/D/Projects/ureadability-ui/README.md",
+		"/D/Projects/ureadability-ui/dev/blocks/login/login.js",
+		"/D/Projects/ureadability-ui/dev/blocks/link/link.scss",
+		"/D/Projects/ureadability-ui/dev/blocks/menu/menu.js",
+		"/D/Projects/ureadability-ui/gulpfile.js",
+		"/D/Projects/ureadability-ui/dev/blocks/rules/rules.js",
+		"/D/Projects/ureadability-ui/dev/html/login/index.html",
+		"/D/Projects/ureadability-ui/dev/blocks/page/page.js",
+		"/D/Projects/ureadability-ui/dev/css/main.css",
+		"/D/Projects/ureadability-ui/dev/html/index.html",
+		"/D/Projects/ureadability-ui/ureadability-ui.sublime-project",
+		"/C/Users/Игорь/AppData/Roaming/Sublime Text 3/Packages/User/Preferences.sublime-settings",
+		"/D/Projects/test2/package.json",
+		"/D/Projects/test2/preinstall.sh",
+		"/D/Projects/ureadability-ui/preinstall.sh",
+		"/D/Projects/ureadability-ui/dev/blocks/footer/footer.html",
+		"/D/Projects/ureadability-ui/dev/blocks/menu/menu.scss",
+		"/D/Projects/ureadability-ui/dev/html/rules/index.html",
+		"/D/Projects/ureadability-ui/dev/blocks/header/header.js",
+		"/D/ITS/etc/template-bem/site/package.json",
+		"/D/Projects/ureadability-ui/package.json",
+		"/D/ITS/etc/template-bem/site/preinstall.sh",
+		"/D/Projects/ureadability-ui/dev",
+		"/D/Projects/rtnews-ui/dev/blocks/news/news.scss",
+		"/D/Projects/rtnews-ui/dev/blocks/link/link.scss",
+		"/D/Projects/rtnews-ui/dev/blocks/icon/icon.scss",
+		"/D/Projects/rtnews-ui/dev/blocks/header/header.html",
+		"/D/Projects/rtnews-ui/dev/blocks/onenews/onenews.scss",
+		"/D/Projects/rtnews-ui/package.json",
+		"/D/Projects/rtnews-ui/dev/blocks/onenews/onenews.js",
+		"/D/Projects/rtnews-ui/dev/blocks/news/news.js",
+		"/D/Projects/rtnews-ui/dev/blocks/main.scss",
+		"/D/Projects/rtnews-ui/dev/html/index.html",
+		"/D/Projects/rtnews-ui/dev/html/admin/index.html",
+		"/D/Projects/rtnews-ui/dev/html/archive/index.html",
+		"/D/Projects/rtnews-ui/dev/html/post/index.html",
+		"/D/Projects/rtnews-ui/dev/svg/i-like.svg"
+	],
+	"find":
+	{
+		"height": 34.0
+	},
+	"find_in_files":
+	{
+		"height": 90.0,
+		"where_history":
+		[
+			"D:\\Projects\\rtnews-ui\\dev",
+			"D:\\Projects\\rtnews-ui\\dev\\blocks",
+			"D:\\Projects\\rtnews-ui\\dev",
+			"D:\\Projects\\rtnews-ui\\dev\\blocks",
+			"D:\\Projects\\rtnews-ui",
+			"D:\\Projects\\rtnews-ui\\dev\\blocks",
+			"D:\\Projects\\rtnews-ui\\dev",
+			"D:\\Projects\\rtnews-ui\\dev\\blocks",
+			"D:\\Projects\\rtnews-ui\\dev",
+			"D:\\Projects\\rtnews-ui\\dev\\blocks",
+			"D:\\Projects\\rtnews-ui\\dev",
+			"D:\\Projects\\rtnews-ui\\dev\\blocks",
+			"D:\\Projects\\rtnews-ui\\dev",
+			"D:\\ITS\\projects\\lawers\\site\\dev",
+			"D:\\ITS\\projects\\lawers\\site\\dev\\blocks",
+			"D:\\Freelance\\atelievkusa.ru\\site\\dev",
+			"D:\\Freelance\\atelievkusa.ru\\site\\dev\\blocks",
+			"D:\\Freelance\\atelievkusa.ru\\site\\dev",
+			"C:\\Users\\Игорь\\Downloads\\emmet-master",
+			"C:\\Users\\Игорь\\Desktop\\Emmet2",
+			"D:\\ITS\\marketplace\\forge\\site\\dev\\blocks",
+			"D:\\Freelance\\premiummoscow-2\\site\\dev\\blocks",
+			"D:\\Freelance\\poolsmart\\site\\dev\\blocks",
+			"D:\\Freelance\\poolsmart\\site\\public",
+			"C:\\ProgramFiles\\Ruby22-x64",
+			"D:\\ITS\\projects\\your-farmer\\site\\scss",
+			"C:\\Users\\Игорь\\Downloads\\ruby-trunk"
+		]
+	},
+	"find_state":
+	{
+		"case_sensitive": false,
+		"find_history":
+		[
+			"artic",
+			"du",
+			"Анальный стимулятор рефленый светло-",
+			"в виде соединенных бусинок",
+			"ый",
+			"] =",
+			"$this->colorMap[",
+			"ый",
+			"ой",
+			"trimmed",
+			"compositeWord",
+			"word",
+			"source",
+			"SOURCE",
+			"word",
+			"0",
+			"upate",
+			"updateProd",
+			"count",
+			"create",
+			"\"",
+			"importStart",
+			"ce66222_db",
+			"error",
+			"brand",
+			"dump",
+			"brand",
+			"dump",
+			"favic",
+			"dump",
+			"section",
+			"aritem",
+			"favic",
+			"запис",
+			"title",
+			"catalog-se",
+			"string",
+			"count",
+			"line",
+			"PREVIEW",
+			"=>",
+			"csv",
+			"value",
+			"csv[5]",
+			"$str",
+			"str",
+			"obj",
+			"line",
+			"remove_utf8_bom(",
+			" )",
+			"( ",
+			"str",
+			"log(",
+			"$IBLOCK",
+			"$IBLOCK_ID",
+			"api/v1",
+			"api",
+			"row__col",
+			"form",
+			"[\"",
+			"disabled",
+			"input",
+			"str",
+			"{ \"ke",
+			" },",
+			"ctrl+",
+			"\"ctrl",
+			"div",
+			"'.",
+			": '",
+			"'",
+			":",
+			"5",
+			"\"></",
+			"title",
+			"rule__save",
+			"rule",
+			"disableButton",
+			"$newTestURLs",
+			"newTestURLs",
+			"new-test-url",
+			"header",
+			"url",
+			"domain",
+			"../../../",
+			"addsrc",
+			"serverConf",
+			"text",
+			"id",
+			"rules",
+			"form",
+			"div",
+			"'../../",
+			"feeds",
+			"updated",
+			"feedlink",
+			"onenews",
+			"feeds",
+			"disableNewsSortable",
+			"sort",
+			"link",
+			"news__icon",
+			"geek",
+			"__geek",
+			"text",
+			"svg",
+			"util.log",
+			"concat",
+			"news__light",
+			"activeSorting",
+			".news__handler",
+			"console.log",
+			"newssorta",
+			"disable",
+			"sortabl",
+			"');\n",
+			"sorta",
+			"to-comments",
+			"sorting",
+			"sortJSON",
+			"showSortLinks",
+			"sort",
+			"JSON2DOM",
+			"loadDele",
+			"__manage",
+			"_geek",
+			"_current",
+			"manage"
+		],
+		"highlight": true,
+		"in_selection": false,
+		"preserve_case": false,
+		"regex": false,
+		"replace_history":
+		[
+			"icon",
+			"$serif",
+			"@@include('../",
+			"product row__col",
+			"row__col",
+			"mask",
+			"/gallery/",
+			"ORDER2\" => \"asc\"",
+			"FIELD2\" => \"sort\",",
+			"\"INCLUDE_SUBSECTIONS\" => \"N\",",
+			"\"1\""
+		],
+		"reverse": false,
+		"show_context": true,
+		"use_buffer2": true,
+		"whole_word": false,
+		"wrap": true
+	},
+	"groups":
+	[
+		{
+			"sheets":
+			[
+			]
+		}
+	],
+	"incremental_find":
+	{
+		"height": 23.0
+	},
+	"input":
+	{
+		"height": 31.0
+	},
+	"layout":
+	{
+		"cells":
+		[
+			[
+				0,
+				0,
+				1,
+				1
+			]
+		],
+		"cols":
+		[
+			0.0,
+			1.0
+		],
+		"rows":
+		[
+			0.0,
+			1.0
+		]
+	},
+	"menu_visible": true,
+	"output.CSS Extended Completions":
+	{
+		"height": 0.0
+	},
+	"output.exec":
+	{
+		"height": 94.0
+	},
+	"output.find_results":
+	{
+		"height": 0.0
+	},
+	"output.sftp":
+	{
+		"height": 94.0
+	},
+	"pinned_build_system": "",
+	"project": "gulp-bem-boilerplate.sublime-project",
+	"replace":
+	{
+		"height": 42.0
+	},
+	"save_all_on_build": false,
+	"select_file":
+	{
+		"height": 0.0,
+		"last_filter": "",
+		"selected_items":
+		[
+			[
+				"se",
+				"dev\\js\\settings.js"
+			],
+			[
+				"sett",
+				"dev\\js\\settings.js"
+			],
+			[
+				"prevew",
+				"dev\\blocks\\preview\\preview.html"
+			],
+			[
+				"preview",
+				"dev\\blocks\\preview\\preview.scss"
+			],
+			[
+				"rulescss",
+				"dev\\blocks\\rule\\rule.scss"
+			],
+			[
+				"rule",
+				"dev\\blocks\\rule\\rule.js"
+			],
+			[
+				"man",
+				"dev\\blocks\\main.scss"
+			],
+			[
+				"form",
+				"dev\\blocks\\form\\form.scss"
+			],
+			[
+				"for",
+				"dev\\blocks\\form\\form.scss"
+			],
+			[
+				"rulescs",
+				"dev\\blocks\\rule\\rule.scss"
+			],
+			[
+				"pagejs",
+				"dev\\blocks\\page\\page.js"
+			],
+			[
+				"page",
+				"dev\\blocks\\page\\page.js"
+			],
+			[
+				"newsjs",
+				"dev\\blocks\\news\\news.js"
+			],
+			[
+				"menu.scs",
+				"dev\\blocks\\menu\\menu.scss"
+			],
+			[
+				"news.scss",
+				"dev\\blocks\\news\\news.scss"
+			],
+			[
+				"feeds",
+				"dev\\blocks\\feeds\\feeds.js"
+			],
+			[
+				"clien",
+				"dev\\client.html"
+			],
+			[
+				"ad",
+				"dev\\admin.html"
+			],
+			[
+				"no",
+				"dev\\blocks\\notify\\notify.js"
+			],
+			[
+				"main",
+				"dev\\blocks\\main.scss"
+			],
+			[
+				"menuscss",
+				"dev\\blocks\\menu\\menu.scss"
+			],
+			[
+				"sor",
+				"dev\\blocks\\sortable\\sortable.scss"
+			],
+			[
+				"oage",
+				"dev\\blocks\\page\\page.scss"
+			],
+			[
+				"car",
+				"dev\\blocks\\carousel\\carousel__plugin.scss"
+			],
+			[
+				"head",
+				"dev\\blocks\\header\\header.scss"
+			],
+			[
+				"link",
+				"dev\\blocks\\link\\link.scss"
+			],
+			[
+				"sp",
+				"dev\\blocks\\sprite\\sprite.scss"
+			],
+			[
+				"wra",
+				"dev\\blocks\\wrapper\\wrapper.scss"
+			],
+			[
+				"sprite",
+				"dev\\blocks\\sprite\\sprite.scss"
+			],
+			[
+				"nav.",
+				"nav.html"
+			]
+		],
+		"width": 0.0
+	},
+	"select_project":
+	{
+		"height": 500.0,
+		"last_filter": "",
+		"selected_items":
+		[
+			[
+				"lova",
+				"D:\\Freelance\\lovalova-shop.ru\\lovalova.sublime-project"
+			],
+			[
+				"rad",
+				"D:\\Projects\\radio-t\\radio-t.sublime-project"
+			],
+			[
+				"",
+				"D:\\Freelance\\lovalova-shop.ru\\lovalova.sublime-project"
+			],
+			[
+				"lig",
+				"D:\\Freelance\\ligovsky-first\\ligovsky-first.sublime-project"
+			],
+			[
+				"loca",
+				"D:\\Freelance\\lovalova-shop.ru\\lovalova.sublime-project"
+			]
+		],
+		"width": 380.0
+	},
+	"select_symbol":
+	{
+		"height": 0.0,
+		"last_filter": "",
+		"selected_items":
+		[
+		],
+		"width": 0.0
+	},
+	"selected_group": 0,
+	"settings":
+	{
+	},
+	"show_minimap": true,
+	"show_open_files": true,
+	"show_tabs": true,
+	"side_bar_visible": true,
+	"side_bar_width": 211.0,
+	"status_bar_visible": true,
+	"template_settings":
+	{
+	}
+}
