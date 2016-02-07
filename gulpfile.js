@@ -13,11 +13,11 @@ const p = require('gulp-load-plugins')({
 const path = {
 	inputHTML: ['dev/blocks/**/*.html', 'dev/html/**/*'],
 	excludeHTML: ['**', '!blocks/**', '!inc/**'],
-	inputStyles: ['dev/blocks/**/*.scss', 'dev/fonts/**/*.scss'],
+	inputStyles: ['dev/blocks/**/*.scss'],
 	inputJS: ['dev/blocks/**/*.js'],
 	inputImages: ['dev/blocks/**/*.{jpg,png,gif,svg}'],
 	inputFiles: 'dev/files/**/*',
-	inputFonts: 'dev/fonts/**/*.{eot,svg,ttf,woff,woff2}',
+	inputFonts: 'dev/blocks/font/**/*.{eot,svg,ttf,woff,woff2}',
 	output: 'public',
 	outputStyles: 'public/css',
 	outputJS: 'public/js',
@@ -41,12 +41,25 @@ gulp.task('styles', function() {
 		})
 		.pipe(p.cssnano());
 
+	const fontsFilter = p.filter(['font/**/*.css'], { restore: true });
+	const notFontsFilter = p.filter(['**', '!font/**/*.css'], { restore: true });
+
 	return gulp.src(path.inputStyles)
 		.pipe(p.sass())
 		.pipe(p.postcss([p.autoprefixer({ browsers: '> 0.3%, not ie < 10' })]))
+		
+		.pipe(fontsFilter)
+		.pipe(p.urlFix({
+			prependRelative: '../fonts/'
+		}))
+		.pipe(fontsFilter.restore)
+		
+		.pipe(notFontsFilter)
 		.pipe(p.urlFix({
 			prependRelative: '../images/'
 		}))
+		.pipe(notFontsFilter.restore)
+		
 		.pipe(p.concat('main.css'))
 		.pipe(p.ifelse(isProduction, production))
 		.pipe(gulp.dest(path.outputStyles))
