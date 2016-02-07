@@ -89,12 +89,12 @@ gulp.task('images', function() {
 });
 
 gulp.task('files', function() {
-	return gulp.src(path.inputFiles)
+	return gulp.src(path.inputFiles, { since: gulp.lastRun('files') })
 		.pipe(gulp.dest(path.outputFiles))
 })
 
 gulp.task('fonts', function() {
-	return gulp.src(path.inputFonts)
+	return gulp.src(path.inputFonts, { since: gulp.lastRun('fonts') })
 		.pipe(p.rename({ dirname: '' }))
 		.pipe(gulp.dest(path.outputFonts))
 });
