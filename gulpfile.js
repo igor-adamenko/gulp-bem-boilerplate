@@ -65,6 +65,20 @@ gulp.task('styles', function() {
 		})
 		.pipe(p.cssnano());
 
+	function urlMapper(url, type) {
+		if (url[0] == '.'
+			|| url[0] == '/'
+			|| url.indexOf('http') == 0) {
+			return url;
+		}
+
+		if (type == 'src') {
+			return '../fonts/' + url;
+		} else {
+			return '../images/' + url;
+		}
+	}
+
 	return gulp.src(path.inputStyles)
 		.pipe(errorHandler('Styles'))
 
@@ -163,18 +177,4 @@ function errorHandler(title) {
 			};
 		})
 	});
-}
-
-function urlMapper(url, type) {
-	if (url[0] == '.'
-		|| url[0] == '/'
-		|| url.indexOf('http') == 0) {
-		return url;
-	}
-
-	if (type == 'src') {
-		return '../fonts/' + url;
-	} else {
-		return '../images/' + url;
-	}
 }
