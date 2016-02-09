@@ -55,15 +55,6 @@
 	} 
 }
 
-/* Centerer */
-@mixin centerer() {
-	position: absolute;
-	top: 50%;
-	left: 50%;
-	
-	transform: translate(-50%, -50%);
-}
-
 /* Create a border-triangle 
  * params:
  * 		$direction: [top, right, bottom, left]
