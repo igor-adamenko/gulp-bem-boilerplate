@@ -1,0 +1,25 @@
+$b: '.link';
+
+#{$b} {
+	border-bottom: 1px solid rgba(0, 96, 160, .2);
+	
+	color: #0060a0;
+	text-decoration: none;
+	
+	transition: 0.5s all ease-out;
+
+	&:visited {
+		border-color: rgba(128, 0, 160, 0.15);
+
+		color: #8000a0;
+	}
+
+	&:hover,
+	&:focus {
+		border-color: rgba(224,80,32,.9);
+
+		color: #e05020;
+
+		transition: none;
+	}
+}
