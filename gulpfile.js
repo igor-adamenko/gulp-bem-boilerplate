@@ -5,9 +5,9 @@ const bs 			= require('browser-sync').create();
 const pathResolver 	= require('path');
 
 const p = require('gulp-load-plugins')({
+	replaceString: /^gulp(-|\.)|postcss-/,
 	pattern: ['*'],
 	rename: {
-		'gulp-css-url-adjuster': 'urlFix',
 		'gulp-if': 'ifelse',
 		'imagemin-pngquant': 'pngquant'
 	}
@@ -18,7 +18,7 @@ const path = {
 	excludeHTML: ['**', '!blocks/**', '!_inc/**'],
 	output: 'public',
 
-	inputStyles: ['dev/blocks/**/*.scss'],
+	inputStyles: ['dev/blocks/**/*.{scss,css}'],
 	outputStyles: 'public/css',
 	
 	inputJS: ['dev/blocks/**/*.js'],
@@ -55,34 +55,18 @@ gulp.task('styles', function() {
 		})
 		.pipe(p.cssnano());
 
-	const fontsPath = 'font/**/*.css';
-	const fontsFilter = p.filter([fontsPath], { restore: true });
-	const notFontsFilter = p.filter(['**', '!' + fontsPath], { restore: true });
-
 	return gulp.src(path.inputStyles)
 		.pipe(errorHandler('Styles'))
 
+		.pipe(p.order())
+		.pipe(p.concat('main.scss'))
 		.pipe(p.sass())
 		
-		.pipe(p.cached('styles'))
+		.pipe(p.postcss([
+			p.autoprefixer({ browsers: '> 0.3%, not ie < 10' }),
+			p.urlMapper(urlMapper)
+		]))
 		
-		.pipe(p.postcss([p.autoprefixer({ browsers: '> 0.3%, not ie < 10' })]))
-
-		.pipe(fontsFilter)
-		.pipe(p.urlFix({
-			prependRelative: '../fonts/'
-		}))
-		.pipe(fontsFilter.restore)
-		
-		.pipe(notFontsFilter)
-		.pipe(p.urlFix({
-			prependRelative: '../images/'
-		}))
-		.pipe(notFontsFilter.restore)
-		
-		.pipe(p.remember('styles'))
-
-		.pipe(p.concat('main.css'))
 		.pipe(p.ifelse(isProduction, production))
 		.pipe(gulp.dest(path.outputStyles))
 });	
@@ -133,13 +117,7 @@ gulp.task('watch', function() {
 
 			delete p.cached.caches.html[file];
 		});
-	gulp.watch(path.inputStyles, gulp.series('styles'))
-		.on('unlink', function(filepath) {
-			const file = pathResolver.resolve(filepath).slice(0, -4) + 'css';
-
-			p.remember.forget('styles', file);
-			delete p.cached.caches.styles[file];
-		});
+	gulp.watch(path.inputStyles, gulp.series('styles'));
 	gulp.watch(path.inputJS, gulp.series('js'));
 	gulp.watch(path.inputImages, gulp.series('images'));
 	gulp.watch(path.inputFiles, gulp.series('files'));
@@ -175,4 +153,18 @@ function errorHandler(title) {
 			};
 		})
 	});
-};
+}
+
+function urlMapper(url, type) {
+	if (url[0] == '.'
+		|| url[0] == '/'
+		|| url.indexOf('http') == 0) {
+		return url;
+	}
+
+	if (type == 'src') {
+		return '../fonts/' + url;
+	} else {
+		return '../images/' + url;
+	}
+}
