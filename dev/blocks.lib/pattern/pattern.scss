@@ -1,4 +1,6 @@
-.pattern {
+$b: '.pattern';
+ 
+#{$b} {
 	&__sample {
 		background: url('pattern__sample.png') repeat;
 	}

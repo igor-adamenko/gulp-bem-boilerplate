@@ -1,4 +1,6 @@
-.wrapper {
+$b: '.wrapper';
+ 
+#{$b} {
 	width: 1000px;
 	margin: 0 auto;
 }

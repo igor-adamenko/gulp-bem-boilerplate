@@ -1,4 +1,6 @@
-.breadcrumbs {
+$b: '.breadcrumbs';
+
+#{$b} {
 	@include listReset();
 	
 	&__item {
