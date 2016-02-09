@@ -120,9 +120,16 @@ gulp.task('images', function() {
 });
 
 gulp.task('files', function() {
+	const production = p.imagemin({
+		progressive: true,
+		use: [p.pngquant()],
+		interlaced: true
+	});
+
 	return gulp.src(path.inputFiles, { since: gulp.lastRun('files') })
 		.pipe(errorHandler('Files'))
 		
+		.pipe(p.ifelse(isProduction, production))
 		.pipe(gulp.dest(path.outputFiles))
 })
 
