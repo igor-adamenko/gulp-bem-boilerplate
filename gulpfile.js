@@ -4,7 +4,7 @@ const gulp 			= require('gulp');
 const bs 			= require('browser-sync').create();
 const pathResolver 	= require('path');
 
-const p = require('gulp-load-plugins')({
+const $ = require('gulp-load-plugins')({
 	replaceString: /^gulp(-|\.)|postcss-/,
 	pattern: ['*'],
 	rename: {
@@ -37,7 +37,7 @@ const isProduction 	= process.env.NODE_ENV == 'production';
 const isOffline 	= process.env.SERVER_MODE == 'offline';
 
 gulp.task('html', function() {
-	const production = p.prettify({
+	const production = $.prettify({
 		indent_with_tabs: true,
 		indent_inner_html: false,  
 		preserve_newlines: true,
@@ -50,20 +50,20 @@ gulp.task('html', function() {
 	return gulp.src(path.inputHTML)
 		.pipe(errorHandler('HTML'))
 
-		.pipe(p.fileInclude())
+		.pipe($.fileInclude())
 		
-		.pipe(p.cached('html'))
+		.pipe($.cached('html'))
 		
-		.pipe(p.filter(['*.*']))
-		.pipe(p.ifelse(isProduction, production))
+		.pipe($.filter(['*.*']))
+		.pipe($.ifelse(isProduction, production))
 		.pipe(gulp.dest(path.output))
 });
 
 gulp.task('styles', function() {
-	const production = p.combineMq({
+	const production = $.combineMq({
 			beautify: false
 		})
-		.pipe(p.cssnano());
+		.pipe($.cssnano());
 
 	function urlMapper(url, type) {
 		if (url[0] == '.'
@@ -82,16 +82,16 @@ gulp.task('styles', function() {
 	return gulp.src(path.inputStyles)
 		.pipe(errorHandler('Styles'))
 
-		.pipe(p.order())
-		.pipe(p.concat('main.scss'))
-		.pipe(p.sass())
+		.pipe($.order())
+		.pipe($.concat('main.scss'))
+		.pipe($.sass())
 		
-		.pipe(p.postcss([
+		.pipe($.postcss([
 			p.autoprefixer({ browsers: '> 0.3%, not ie < 10' }),
 			p.urlMapper(urlMapper)
 		]))
 		
-		.pipe(p.ifelse(isProduction, production))
+		.pipe($.ifelse(isProduction, production))
 		.pipe(gulp.dest(path.outputStyles))
 });	
 
@@ -99,13 +99,13 @@ gulp.task('js', function() {
 	return gulp.src(path.inputJS)
 		.pipe(errorHandler('JS'))
 		
-		.pipe(p.concat('main.js'))
-		.pipe(p.ifelse(isProduction, p.uglify()))
+		.pipe($.concat('main.js'))
+		.pipe($.ifelse(isProduction, $.uglify()))
 		.pipe(gulp.dest(path.outputJS))
 });
 
 gulp.task('images', function() {
-	const production = p.imagemin({
+	const production = $.imagemin({
 		progressive: true,
 		use: [p.pngquant()],
 		interlaced: true
@@ -114,13 +114,13 @@ gulp.task('images', function() {
 	return gulp.src(path.inputImages, { since: gulp.lastRun('images') })
 		.pipe(errorHandler('Images'))
 
-		.pipe(p.rename({ dirname: '' }))
-		.pipe(p.ifelse(isProduction, production))
+		.pipe($.rename({ dirname: '' }))
+		.pipe($.ifelse(isProduction, production))
 		.pipe(gulp.dest(path.outputImages))
 });
 
 gulp.task('files', function() {
-	const production = p.imagemin({
+	const production = $.imagemin({
 		progressive: true,
 		use: [p.pngquant()],
 		interlaced: true
@@ -129,7 +129,7 @@ gulp.task('files', function() {
 	return gulp.src(path.inputFiles, { since: gulp.lastRun('files') })
 		.pipe(errorHandler('Files'))
 		
-		.pipe(p.ifelse(isProduction, production))
+		.pipe($.ifelse(isProduction, production))
 		.pipe(gulp.dest(path.outputFiles))
 })
 
@@ -137,7 +137,7 @@ gulp.task('fonts', function() {
 	return gulp.src(path.inputFonts, { since: gulp.lastRun('fonts') })
 		.pipe(errorHandler('Fonts'))
 
-		.pipe(p.rename({ dirname: '' }))
+		.pipe($.rename({ dirname: '' }))
 		.pipe(gulp.dest(path.outputFonts))
 });
 
@@ -146,7 +146,7 @@ gulp.task('watch', function() {
 		.on('unlink', function(filepath) {
 			const file = pathResolver.resolve(filepath);
 
-			delete p.cached.caches.html[file];
+			delete $.cached.caches.html[file];
 		});
 	gulp.watch(path.inputStyles, gulp.series('styles'));
 	gulp.watch(path.inputJS, gulp.series('js'));
@@ -172,12 +172,12 @@ gulp.task('build', gulp.parallel('html', 'styles', 'js', 'images', 'files', 'fon
 gulp.task('default', gulp.series('build', gulp.parallel('watch', 'server')));
 
 gulp.task('clean', function() {
-	return p.del(path.output)
+	return $.del(path.output)
 });
 
 function errorHandler(title) {
-	return p.plumber({
-		errorHandler: p.notify.onError(function(err) {
+	return $.plumber({
+		errorHandler: $.notify.onError(function(err) {
 			return {
 				title: title,
 				message: err.message
