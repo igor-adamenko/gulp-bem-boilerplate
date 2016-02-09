@@ -51,3 +51,6 @@ node_modules
 
 # Sublime Text
 *.sublime-workspace
+
+# Public 
+public
