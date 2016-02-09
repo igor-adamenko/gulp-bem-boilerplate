@@ -1,0 +1,18 @@
+$b: '.input';
+
+#{$b} {
+	// remove vertical scrollbars in ie
+	overflow: auto;
+	    
+	// main font to input
+	font-family: inherit;
+	
+	// ios & os x fix
+	-webkit-appearance: none;
+	    
+	&:focus {
+		&::placeholder {
+			color: transparent;
+		}
+	}
+}
