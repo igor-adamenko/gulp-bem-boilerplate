@@ -15,7 +15,6 @@ const p = require('gulp-load-plugins')({
 
 const path = {
 	inputHTML: ['dev/blocks/**/*.html', 'dev/html/**/*'],
-	excludeHTML: ['**', '!blocks/**', '!_inc/**'],
 	output: 'public',
 
 	inputStyles: ['dev/blocks/**/*.{scss,css}'],
@@ -38,6 +37,16 @@ const isProduction 	= process.env.NODE_ENV == 'production';
 const isOffline 	= process.env.SERVER_MODE == 'offline';
 
 gulp.task('html', function() {
+	const production = p.prettify({
+		indent_with_tabs: true,
+		indent_inner_html: false,  
+		preserve_newlines: true,
+		max_preserve_newlines: 2,
+		wrap_line_length: 0,
+		brace_style: 'collapse',
+		extra_liners: []
+	});
+
 	return gulp.src(path.inputHTML)
 		.pipe(errorHandler('HTML'))
 
@@ -45,7 +54,8 @@ gulp.task('html', function() {
 		
 		.pipe(p.cached('html'))
 		
-		.pipe(p.filter(path.excludeHTML))
+		.pipe(p.filter(['*.*']))
+		.pipe(p.ifelse(isProduction, production))
 		.pipe(gulp.dest(path.output))
 });
 
