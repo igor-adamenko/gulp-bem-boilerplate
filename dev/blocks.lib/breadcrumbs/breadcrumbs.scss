@@ -1,0 +1,27 @@
+.breadcrumbs {
+	@include listReset();
+	
+	&__item {
+		display: inline-block;
+		
+		font-size: 14px;
+		
+		&::after {
+			content: ">";
+			padding: 0 0.6ex 0 1.1ex;
+			
+			font-size: 10px;
+			font-family: monospace;
+			vertical-align: 1px;
+		}
+
+		&:last-child {
+			&:after {
+				display: none;
+			}
+		}
+	}
+
+	&__link {
+	}
+}
