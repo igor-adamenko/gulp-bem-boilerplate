@@ -107,7 +107,7 @@ gulp.task('js', function() {
 gulp.task('images', function() {
 	const production = $.imagemin({
 		progressive: true,
-		use: [p.pngquant()],
+		use: [$.pngquant()],
 		interlaced: true
 	});
 
@@ -122,7 +122,7 @@ gulp.task('images', function() {
 gulp.task('files', function() {
 	const production = $.imagemin({
 		progressive: true,
-		use: [p.pngquant()],
+		use: [$.pngquant()],
 		interlaced: true
 	});
 
