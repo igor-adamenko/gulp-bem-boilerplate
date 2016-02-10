@@ -87,8 +87,8 @@ gulp.task('styles', function() {
 		.pipe($.sass())
 		
 		.pipe($.postcss([
-			p.autoprefixer({ browsers: '> 0.3%, not ie < 10' }),
-			p.urlMapper(urlMapper)
+			$.autoprefixer({ browsers: '> 0.3%, not ie < 10' }),
+			$.urlMapper(urlMapper)
 		]))
 		
 		.pipe($.ifelse(isProduction, production))
