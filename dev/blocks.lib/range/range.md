@@ -7,7 +7,7 @@
 
 ## API
 
-Это стандартный плагин jQuery UI, так что всё API здесь: [Slider Widget][https://api.jqueryui.com/slider/]
+Это стандартный плагин jQuery UI, так что всё API здесь: [Slider Widget](https://api.jqueryui.com/slider/)
 
 ## Особенности
 
