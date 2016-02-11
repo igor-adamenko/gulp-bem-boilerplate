@@ -144,7 +144,9 @@ gulp.task('fonts', function() {
 gulp.task('watch', function() {
 	gulp.watch(path.inputHTML, gulp.series('html'))
 		.on('unlink', function(filepath) {
-			const file = pathResolver.resolve(filepath);
+			const file = pathResolver
+							.resolve(filepath)
+							.replace(/\\/g, '/');
 
 			delete $.cached.caches.html[file];
 		});
@@ -179,7 +181,7 @@ function errorHandler(title) {
 	return $.plumber({
 		errorHandler: $.notify.onError(function(err) {
 			return {
-				title: title,
+				title: title  + ' (' + err.plugin + ')',
 				message: err.message
 			};
 		})
