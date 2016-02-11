@@ -1,0 +1,16 @@
+<div class="range">
+	<div class="range__slider" id="filter"></div>
+	<div class="range__inputs">
+		<input type="text" class="range__input" rel="min"><input type="text" class="range__input" rel="max">
+	</div>
+</div>
+
+<script>
+	window.onload = function() {
+		$('#filter').slider('option', {
+			min: 0,
+			max: 9999,
+			values: [0, 9999]
+		});
+	}
+</script>

@@ -1,0 +1,65 @@
+$b: '.range';
+
+$handle-radius: 5px;
+$slider-thickness: 1px;
+$handle-offset: $handle-radius - $slider-thickness / 2;
+
+#{$b} {
+	padding-top: 1px;
+	
+	&__slider {
+		position: relative;
+		margin: $handle-offset
+				$handle-radius
+				$handle-offset + 15px
+				$handle-radius;
+		height: $slider-thickness;
+		background: #aaa;
+		
+		.ui-slider-range {
+			position: absolute;
+			top: 0;
+			z-index: 1;
+
+			height: 100%;
+			
+			background: #000;
+		}
+
+		.ui-state-default {
+			position: absolute;
+			top: -$handle-offset;
+			z-index: 2;
+			
+			margin-left: -$handle-radius;
+						
+			border: $handle-radius solid #000;
+			box-shadow: 0 0 1px 0px rgba(100, 100, 100, 0.5);
+			
+			touch-action: none;
+			outline: none;
+			cursor: pointer;
+		}		
+	}	
+	
+	&__inputs {
+		text-align: center;
+	}
+
+	&__input {
+		box-sizing: border-box;
+		width: 50px;
+		height: 25px;
+		margin: 0 5px;
+		
+		border: 1px solid #aaa;
+		outline: none;
+
+		line-height: 25px;
+		text-align: center;
+		
+		&:last-child {
+			margin-right: 0;
+		}
+	}
+}
