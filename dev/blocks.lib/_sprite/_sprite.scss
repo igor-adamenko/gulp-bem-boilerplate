@@ -1,0 +1,10 @@
+@mixin sprite($width, $height, $y: 0, $x: 0) {
+	width: $width;
+	height: $height;
+	
+	background: url('_sprite.png') 0-$y 0-$x no-repeat;
+}
+
+@mixin sprite__element() {
+	@include sprite(10px, 10px, 10px, 10px);
+}
