@@ -62,7 +62,7 @@
  * 		$color
  * 		$type: `display` value
  */
-@mixin triangle($direction, $size, $color, $type: inline-block) {
+@mixin triangle($direction, $size, $color, $mode: 'normal', $type: inline-block) {
 	display: $type;
 	$direction-map: (
 		'top': 'bottom',
@@ -78,7 +78,13 @@
 		}
 		@else {
 			@if $d != $direction {
-				border-#{$d}: $size solid transparent;	
+				@if $mode == 'normal' {
+					border-#{$d}: $size solid transparent;	
+				}
+
+				@if $mode == 'wide' {
+					border-#{$d}: $size * 1.5 solid transparent;	
+				}
 			}
 		}
 	}
