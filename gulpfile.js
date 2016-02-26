@@ -16,6 +16,7 @@ const $ = require('gulp-load-plugins')({
 const path = {
 	inputHTML: ['dev/blocks/**/*.html', 'dev/html/**/*'],
 	output: 'public',
+	releases: 'releases', 
 
 	inputStyles: ['dev/blocks/**/*.{scss,css}'],
 	outputStyles: 'public/css',
@@ -176,6 +177,18 @@ gulp.task('default', gulp.series('build', gulp.parallel('watch', 'server')));
 gulp.task('clean', function() {
 	return $.del(path.output)
 });
+
+gulp.task('zip', function() {
+	const name = typeof process.env.BUILD_VERSION !== 'undefined' 
+					? process.env.BUILD_VERSION
+					: require('./package.json').version;
+
+	return gulp.src(path.output + '/**/*.*')
+		.pipe($.zip(name + '.zip'))
+		.pipe(gulp.dest(path.releases));
+});
+
+gulp.task('release', gulp.series('clean', 'build', 'zip'));
 
 function errorHandler(title) {
 	return $.plumber({
