@@ -8,6 +8,7 @@
     "browser-sync": "^2.11.1",
     "del": "^2.2.0",
     "gulp": "gulpjs/gulp#4.0",
+    "gulp-bemjson2html": "^1.0.2",
     "gulp-cached": "^1.1.0",
     "gulp-combine-mq": "^0.4.0",
     "gulp-concat": "^2.6.0",

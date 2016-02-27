@@ -14,14 +14,21 @@ const $ = require('gulp-load-plugins')({
 });
 
 const path = {
-	inputHTML: ['dev/blocks/**/*.html', 'dev/html/**/*'],
+	releases: 'releases',
 	output: 'public',
-	releases: 'releases', 
+	tmp: '.tmp',
+
+	inputBEMJSON: ['dev/bemjson/**/*.bemjson.js'],
+
+	inputBEMHTML: ['dev/blocks/**/*.bemhtml.js'],
+	BEMHTML: '_template.bemhtml.js',
+
+	inputHTML: ['dev/blocks/**/*.html', 'dev/html/**/*'],
 
 	inputStyles: ['dev/blocks/**/*.{scss,css}'],
 	outputStyles: 'public/css',
 	
-	inputJS: ['dev/blocks/**/*.js'],
+	inputJS: ['dev/blocks/**/*.js', '!dev/blocks/**/*.bemhtml.js'],
 	outputJS: 'public/js',
 	
 	inputImages: ['dev/blocks/**/*.{jpg,png,gif,svg}'],
@@ -37,7 +44,13 @@ const path = {
 const isProduction 	= process.env.NODE_ENV == 'production';
 const isOffline 	= process.env.SERVER_MODE == 'offline';
 
-gulp.task('html', function() {
+gulp.task('bemhtml', function() {
+	return gulp.src(path.inputBEMHTML)
+		.pipe($.concat(path.BEMHTML))
+		.pipe(gulp.dest(path.tmp));
+});
+
+gulp.task('bemjson', function() {
 	const production = $.prettify({
 		indent_with_tabs: true,
 		indent_inner_html: false,  
@@ -48,16 +61,19 @@ gulp.task('html', function() {
 		extra_liners: []
 	});
 
-	return gulp.src(path.inputHTML)
+	return gulp.src(path.inputBEMJSON)
 		.pipe(errorHandler('HTML'))
 
-		.pipe($.fileInclude())
-		
-		.pipe($.cached('html'))
-		
-		.pipe($.filter(['*.*']))
+		.pipe($.bemjson2html({ template: path.tmp + '/' + path.BEMHTML }))
+		.pipe($.rename(function(path) {
+			path.basename = path.basename.replace(/.bemjson/, '');
+			path.extname = '.html';
+		}))
+
+		.pipe($.cached('bemjson'))
+
 		.pipe($.ifelse(isProduction, production))
-		.pipe(gulp.dest(path.output))
+		.pipe(gulp.dest(path.output));
 });
 
 gulp.task('styles', function() {
@@ -170,12 +186,12 @@ gulp.task('server', function() {
 	bs.watch(path.output + '/**/*.*').on('change', bs.reload);
 })
 
-gulp.task('build', gulp.parallel('html', 'styles', 'js', 'images', 'files', 'fonts'));
+gulp.task('build', gulp.parallel(gulp.series('bemhtml', 'bemjson'), 'styles', 'js', 'images', 'files', 'fonts'));
 
 gulp.task('default', gulp.series('build', gulp.parallel('watch', 'server')));
 
 gulp.task('clean', function() {
-	return $.del(path.output)
+	return $.del([path.output, path.tmp])
 });
 
 gulp.task('zip', function() {
