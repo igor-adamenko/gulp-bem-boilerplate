@@ -1,0 +1,47 @@
+.countdown {
+	&__desc {
+		margin-bottom: 10px;
+		
+		color: #fff;
+		font-size: 30px;
+		font-weight: 700;
+	}
+
+	&__body {
+		padding: 0 6px 3px 6px;
+	}
+
+	&__dash {
+		display: inline-block;
+		margin-left: -3px;
+		vertical-align: top;
+		
+		color: rgba(54, 53, 53, 0.8);
+		text-align: center;
+		
+		// @extend .sprite__
+		// height: auto;
+		
+		&_secs {
+			color: rgba(195, 0, 0, 0.8);
+		}	
+	}
+
+	&__digit {
+		box-sizing: border-box;
+		
+		display: inline-block;
+		min-height: 54px;
+		padding: 7px 1px 0;
+		vertical-align: top;
+		
+		font-size: 35px;
+		font-weight: 700;
+	}
+
+	&__name {
+		padding-top: 3px;
+		color: #fff;
+		font-size: 15px;
+	}
+}
