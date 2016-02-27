@@ -23,8 +23,6 @@ const path = {
 	inputBEMHTML: ['dev/blocks/**/*.bemhtml.js'],
 	BEMHTML: '_template.bemhtml.js',
 
-	inputHTML: ['dev/blocks/**/*.html', 'dev/html/**/*'],
-
 	inputStyles: ['dev/blocks/**/*.{scss,css}'],
 	outputStyles: 'public/css',
 	
@@ -62,7 +60,7 @@ gulp.task('bemjson', function() {
 	});
 
 	return gulp.src(path.inputBEMJSON)
-		.pipe(errorHandler('HTML'))
+		.pipe(errorHandler('bemjson'))
 
 		.pipe($.bemjson2html({ template: path.tmp + '/' + path.BEMHTML }))
 		.pipe($.rename(function(path) {
@@ -75,6 +73,8 @@ gulp.task('bemjson', function() {
 		.pipe($.ifelse(isProduction, production))
 		.pipe(gulp.dest(path.output));
 });
+
+gulp.task('html', gulp.series('bemhtml', 'bemjson'));
 
 gulp.task('styles', function() {
 	const production = $.combineMq({
@@ -159,14 +159,7 @@ gulp.task('fonts', function() {
 });
 
 gulp.task('watch', function() {
-	gulp.watch(path.inputHTML, gulp.series('html'))
-		.on('unlink', function(filepath) {
-			const file = pathResolver
-							.resolve(filepath)
-							.replace(/\\/g, '/');
-
-			delete $.cached.caches.html[file];
-		});
+	gulp.watch([path.inputBEMHTML, path.inputBEMJSON], gulp.series('html'));
 	gulp.watch(path.inputStyles, gulp.series('styles'));
 	gulp.watch(path.inputJS, gulp.series('js'));
 	gulp.watch(path.inputImages, gulp.series('images'));
