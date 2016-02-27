@@ -1,0 +1,7 @@
+@mixin pattern($img) {
+	background: url($img) repeat;
+}
+
+@mixin pattern__sample() {
+	@include pattern('pattern__sample.png');
+}
