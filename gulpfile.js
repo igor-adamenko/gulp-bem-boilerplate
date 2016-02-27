@@ -179,7 +179,7 @@ gulp.task('server', function() {
 	bs.watch(path.output + '/**/*.*').on('change', bs.reload);
 })
 
-gulp.task('build', gulp.parallel(gulp.series('bemhtml', 'bemjson'), 'styles', 'js', 'images', 'files', 'fonts'));
+gulp.task('build', gulp.parallel('html', 'styles', 'js', 'images', 'files', 'fonts'));
 
 gulp.task('default', gulp.series('build', gulp.parallel('watch', 'server')));
 
