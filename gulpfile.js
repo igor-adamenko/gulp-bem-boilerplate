@@ -21,7 +21,7 @@ const path = {
 
 	inputBEMHTML: ['dev/blocks/**/*.bemhtml.js'],
 	outputBEMHTML: 'dev/bemjson',
-	BEMHTML: 'template.bemhtml.js',
+	BEMHTML: '_template.bemhtml.js',
 
 	inputHTML: ['dev/blocks/**/*.html', 'dev/html/**/*'],
 
@@ -51,16 +51,6 @@ gulp.task('bemhtml', function() {
 });
 
 gulp.task('bemjson', function() {
-	return gulp.src(path.inputBEMJSON)
-		.pipe($.bemjson2html({ template: path.outputBEMHTML + '/' + path.BEMHTML }))
-		.pipe($.rename(function(path) {
-			path.basename = path.basename.replace(/.bemjson/, '');
-			path.extname = '.html';
-		}))
-		.pipe(gulp.dest(path.output));
-});
-
-gulp.task('html', function() {
 	const production = $.prettify({
 		indent_with_tabs: true,
 		indent_inner_html: false,  
@@ -71,16 +61,19 @@ gulp.task('html', function() {
 		extra_liners: []
 	});
 
-	return gulp.src(path.inputHTML)
+	return gulp.src(path.inputBEMJSON)
 		.pipe(errorHandler('HTML'))
 
-		.pipe($.fileInclude())
-		
-		.pipe($.cached('html'))
-		
-		.pipe($.filter(['*.*']))
+		.pipe($.bemjson2html({ template: path.outputBEMHTML + '/' + path.BEMHTML }))
+		.pipe($.rename(function(path) {
+			path.basename = path.basename.replace(/.bemjson/, '');
+			path.extname = '.html';
+		}))
+
+		.pipe($.cached('bemjson'))
+
 		.pipe($.ifelse(isProduction, production))
-		.pipe(gulp.dest(path.output))
+		.pipe(gulp.dest(path.output));
 });
 
 gulp.task('styles', function() {
