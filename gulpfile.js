@@ -52,7 +52,7 @@ gulp.task('bemhtml', function() {
 
 gulp.task('bemjson', function() {
 	return gulp.src(path.inputBEMJSON)
-		.pipe($.bemjson2html({ template: path.BEMHTML }))
+		.pipe($.bemjson2html({ template: path.outputBEMHTML + '/' + path.BEMHTML }))
 		.pipe($.rename(function(path) {
 			path.basename = path.basename.replace(/.bemjson/, '');
 			path.extname = '.html';
