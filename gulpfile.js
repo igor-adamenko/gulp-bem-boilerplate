@@ -16,11 +16,11 @@ const $ = require('gulp-load-plugins')({
 const path = {
 	releases: 'releases',
 	output: 'public',
+	tmp: '.tmp',
 
 	inputBEMJSON: ['dev/bemjson/**/*.bemjson.js'],
 
 	inputBEMHTML: ['dev/blocks/**/*.bemhtml.js'],
-	outputBEMHTML: 'dev/bemjson',
 	BEMHTML: '_template.bemhtml.js',
 
 	inputHTML: ['dev/blocks/**/*.html', 'dev/html/**/*'],
@@ -47,7 +47,7 @@ const isOffline 	= process.env.SERVER_MODE == 'offline';
 gulp.task('bemhtml', function() {
 	return gulp.src(path.inputBEMHTML)
 		.pipe($.concat(path.BEMHTML))
-		.pipe(gulp.dest(path.outputBEMHTML));
+		.pipe(gulp.dest(path.tmp));
 });
 
 gulp.task('bemjson', function() {
@@ -64,7 +64,7 @@ gulp.task('bemjson', function() {
 	return gulp.src(path.inputBEMJSON)
 		.pipe(errorHandler('HTML'))
 
-		.pipe($.bemjson2html({ template: path.outputBEMHTML + '/' + path.BEMHTML }))
+		.pipe($.bemjson2html({ template: path.tmp + '/' + path.BEMHTML }))
 		.pipe($.rename(function(path) {
 			path.basename = path.basename.replace(/.bemjson/, '');
 			path.extname = '.html';
@@ -186,12 +186,12 @@ gulp.task('server', function() {
 	bs.watch(path.output + '/**/*.*').on('change', bs.reload);
 })
 
-gulp.task('build', gulp.parallel(gulp.series('bemhtml', 'bemjson', 'html'), 'styles', 'js', 'images', 'files', 'fonts'));
+gulp.task('build', gulp.parallel(gulp.series('bemhtml', 'bemjson'), 'styles', 'js', 'images', 'files', 'fonts'));
 
 gulp.task('default', gulp.series('build', gulp.parallel('watch', 'server')));
 
 gulp.task('clean', function() {
-	return $.del(path.output)
+	return $.del([path.output, path.tmp])
 });
 
 gulp.task('zip', function() {
