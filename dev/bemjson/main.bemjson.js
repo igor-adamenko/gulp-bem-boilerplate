@@ -5,18 +5,13 @@
 	scripts: ['js/main.js'],
 	content: [
 		{
-			block: 'page',
-			content: [
-				{
-					block: 'header'
-				},
-				{
-					block: 'main'
-				},
-				{
-					block: 'footer'
-				}
-			]
+			block: 'header'
+		},
+		{
+			block: 'main'
+		},
+		{
+			block: 'footer'
 		}
 	]
 })

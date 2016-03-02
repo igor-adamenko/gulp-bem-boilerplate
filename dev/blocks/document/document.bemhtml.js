@@ -42,7 +42,11 @@ block('document').replace()(function() {
 		                })
 		            ]
 		        },
-		        ctx.content
+		        {
+		        	tag: 'body',
+		        	cls: 'document__page',
+		        	content: ctx.content
+		        }
 			]
 	    }
 	];

@@ -1,7 +1,10 @@
 $b: '.document';
 
 #{$b} {
-	height: 100%;
-	margin: 0;
-    padding: 0;
+	&,
+	&__page {
+		height: 100%;
+		margin: 0;
+	    padding: 0;
+	}
 }
