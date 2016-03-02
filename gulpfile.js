@@ -44,6 +44,8 @@ const isOffline 	= process.env.SERVER_MODE == 'offline';
 
 gulp.task('bemhtml', function() {
 	return gulp.src(path.inputBEMHTML)
+		.pipe(errorHandler('bemhtml'))
+
 		.pipe($.concat(path.BEMHTML))
 		.pipe(gulp.dest(path.tmp));
 });
@@ -193,6 +195,8 @@ gulp.task('zip', function() {
 					: require('./package.json').version;
 
 	return gulp.src(path.output + '/**/*.*')
+		.pipe(errorHandler('zip'))
+
 		.pipe($.zip(name + '.zip'))
 		.pipe(gulp.dest(path.releases));
 });
