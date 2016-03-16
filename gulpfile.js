@@ -71,12 +71,10 @@ gulp.task('clean', function() {
 });
 
 gulp.task('zip', function() {
-	const name = typeof process.env.BUILD_VERSION !== 'undefined' 
-					? process.env.BUILD_VERSION
-					: require('./package.json').version;
+	const name = require('./package.json').version;
 
 	return gulp.src(path.output + '/**/*.*')
-		.pipe(errorHandler('zip'))
+		.pipe(options.errorHandler('zip'))
 
 		.pipe($.zip(name + '.zip'))
 		.pipe(gulp.dest(path.releases));
