@@ -14,6 +14,7 @@ const $ = require('gulp-load-plugins')({
 });
 
 const path = {
+	tasks: './gulp-tasks/',
 	releases: 'releases',
 	output: 'public',
 	tmp: '.tmp',
@@ -39,147 +40,27 @@ const path = {
 	outputFonts: 'public/fonts'
 };
 
-const isProduction 	= process.env.NODE_ENV == 'production';
-const isOffline 	= process.env.SERVER_MODE == 'offline';
+const taskList = require('fs').readdirSync(path.tasks);
 
-gulp.task('bemhtml', function() {
-	return gulp.src(path.inputBEMHTML)
-		.pipe(errorHandler('bemhtml'))
-
-		.pipe($.concat(path.BEMHTML))
-		.pipe(gulp.dest(path.tmp));
-});
-
-gulp.task('bemjson', function() {
-	const production = $.prettify({
-		indent_with_tabs: true,
-		indent_inner_html: false,  
-		preserve_newlines: true,
-		max_preserve_newlines: 2,
-		wrap_line_length: 0,
-		brace_style: 'collapse',
-		extra_liners: []
-	});
-
-	return gulp.src(path.inputBEMJSON)
-		.pipe(errorHandler('bemjson'))
-
-		.pipe($.bemjson2html({ template: path.tmp + '/' + path.BEMHTML }))
-		.pipe($.rename(function(path) {
-			path.basename = path.basename.replace(/.bemjson/, '');
-			path.extname = '.html';
-		}))
-
-		.pipe($.cached('bemjson'))
-
-		.pipe($.ifelse(isProduction, production))
-		.pipe(gulp.dest(path.output));
-});
-
-gulp.task('html', gulp.series('bemhtml', 'bemjson'));
-
-gulp.task('styles', function() {
-	const production = $.combineMq({
-			beautify: false
-		})
-		.pipe($.cssnano());
-
-	function urlMapper(url, type) {
-		if (url[0] == '.'
-			|| url[0] == '/'
-			|| url.indexOf('http') == 0) {
-			return url;
-		}
-
-		if (type == 'src') {
-			return '../fonts/' + url;
-		} else {
-			return '../images/' + url;
-		}
+const options = {
+	isProduction: process.env.NODE_ENV == 'production',
+	isOnline: process.env.SERVER_MODE == 'online',
+	bs: bs,
+	errorHandler: function(title) {
+		return $.plumber({
+			errorHandler: $.notify.onError(function(err) {
+				return {
+					title: title  + ' (' + err.plugin + ')',
+					message: err.message
+				};
+			})
+		});
 	}
+};
 
-	return gulp.src(path.inputStyles)
-		.pipe(errorHandler('Styles'))
-
-		.pipe($.order())
-		.pipe($.concat('main.scss'))
-		.pipe($.sass())
-		
-		.pipe($.postcss([
-			$.autoprefixer({ browsers: '> 0.3%, not ie < 10' }),
-			$.urlMapper(urlMapper)
-		]))
-		
-		.pipe($.ifelse(isProduction, production))
-		.pipe(gulp.dest(path.outputStyles))
-});	
-
-gulp.task('js', function() {
-	return gulp.src(path.inputJS)
-		.pipe(errorHandler('JS'))
-		
-		.pipe($.concat('main.js'))
-		.pipe($.ifelse(isProduction, $.uglify()))
-		.pipe(gulp.dest(path.outputJS))
+taskList.forEach(function (taskFile) {
+	require(path.tasks + taskFile)(gulp, $, path, options);
 });
-
-gulp.task('images', function() {
-	const production = $.imagemin({
-		progressive: true,
-		use: [$.pngquant()],
-		interlaced: true
-	});
-
-	return gulp.src(path.inputImages, { since: gulp.lastRun('images') })
-		.pipe(errorHandler('Images'))
-
-		.pipe($.rename({ dirname: '' }))
-		.pipe($.ifelse(isProduction, production))
-		.pipe(gulp.dest(path.outputImages))
-});
-
-gulp.task('files', function() {
-	const production = $.imagemin({
-		progressive: true,
-		use: [$.pngquant()],
-		interlaced: true
-	});
-
-	return gulp.src(path.inputFiles, { since: gulp.lastRun('files') })
-		.pipe(errorHandler('Files'))
-		
-		.pipe($.ifelse(isProduction, production))
-		.pipe(gulp.dest(path.outputFiles))
-})
-
-gulp.task('fonts', function() {
-	return gulp.src(path.inputFonts, { since: gulp.lastRun('fonts') })
-		.pipe(errorHandler('Fonts'))
-
-		.pipe($.rename({ dirname: '' }))
-		.pipe(gulp.dest(path.outputFonts))
-});
-
-gulp.task('watch', function() {
-	gulp.watch([path.inputBEMHTML, path.inputBEMJSON], gulp.series('html'));
-	gulp.watch(path.inputStyles, gulp.series('styles'));
-	gulp.watch(path.inputJS, gulp.series('js'));
-	gulp.watch(path.inputImages, gulp.series('images'));
-	gulp.watch(path.inputFiles, gulp.series('files'));
-	gulp.watch(path.inputFonts, gulp.series('fonts'));
-});
-
-gulp.task('server', function() {
-	bs.init({
-		server: path.output,
-		open: false,
-		browser: 'browser',
-		reloadOnRestart: true,
-		online: !isOffline
-	});
-
-	bs.watch(path.output + '/**/*.*').on('change', bs.reload);
-})
 
 gulp.task('build', gulp.parallel('html', 'styles', 'js', 'images', 'files', 'fonts'));
 
@@ -202,14 +83,3 @@ gulp.task('zip', function() {
 });
 
 gulp.task('release', gulp.series('clean', 'build', 'zip'));
-
-function errorHandler(title) {
-	return $.plumber({
-		errorHandler: $.notify.onError(function(err) {
-			return {
-				title: title  + ' (' + err.plugin + ')',
-				message: err.message
-			};
-		})
-	});
-}
