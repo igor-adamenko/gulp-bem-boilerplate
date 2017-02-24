@@ -52,7 +52,10 @@ node_modules
 # Sublime Text
 *.sublime-workspace
 
-# Boilerplate 
+# IDEA
+.idea/
+
+# Boilerplate
 public
 !blocks.lib
 releases
